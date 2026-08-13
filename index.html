@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Impossible Classroom · UDL · Activities</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{ --paper:#F3F6F9; --ink:#141c24; --blue:#1B5B94; --blue-d:#123f68; --navy:#0d1e3a; --sky:#2E9BE6;
+    --gold:#B67A1E; --green:#1f7a4d; --line:rgba(20,28,36,.14); }
+  *{ box-sizing:border-box; } html,body{ margin:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; line-height:1.45;
+    padding:22px 16px 60px; display:flex; justify-content:center; }
+  .wrap{ width:100%; max-width:620px; }
+  .toprow{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .kick{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); }
+  .langtog{ display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
+  .langtog button{ font-family:'Space Mono',monospace; font-weight:700; font-size:12px; border:none; background:none; padding:7px 12px; cursor:pointer; color:#8a929b; }
+  .langtog button.on{ background:var(--blue); color:#fff; }
+  h1{ font-family:'Playfair Display',serif; font-weight:700; font-size:clamp(28px,8vw,42px); line-height:1.05; letter-spacing:-.01em; margin:.18em 0 .12em; }
+  .sub{ font-size:15.5px; color:#4a545e; margin:0 0 4px; }
+  .callout{ display:flex; gap:10px; align-items:center; background:#fff; border:1.5px solid var(--line); border-left:5px solid var(--blue);
+    border-radius:12px; padding:12px 15px; margin:18px 0 20px; font-size:15px; }
+  .callout .big{ font-family:'Poppins'; font-weight:800; font-size:20px; color:var(--blue); }
+
+  .card{ display:flex; align-items:stretch; gap:0; text-decoration:none; color:inherit; background:#fff; border:1.5px solid var(--line);
+    border-radius:16px; overflow:hidden; margin-bottom:13px; box-shadow:0 4px 14px rgba(20,40,70,.06); transition:.15s; }
+  .card:hover{ transform:translateY(-2px); box-shadow:0 12px 26px rgba(20,40,70,.13); }
+  .card:active{ transform:translateY(0); }
+  .num{ flex:0 0 78px; display:flex; align-items:center; justify-content:center; font-family:'Poppins'; font-weight:800; font-size:44px; color:#fff; }
+  .body{ padding:15px 17px; }
+  .t{ font-family:'Poppins'; font-weight:700; font-size:19px; line-height:1.15; }
+  .d{ font-size:14.5px; color:#4a545e; margin-top:4px; }
+  .act{ font-family:'Space Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:#8a929b; margin-top:8px; }
+  .foot{ text-align:center; font-size:13px; color:#8a929b; margin-top:22px; line-height:1.5; }
+  .foot b{ color:var(--blue-d); font-family:'Space Mono'; }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<script>
+let L="en"; const T=o=>o[L];
+const UI={
+  kick:{en:"Westhill · Professional Learning · 2026", es:"Westhill · Aprendizaje Profesional · 2026"},
+  title:{en:"The Impossible Classroom", es:"El Aula Imposible"},
+  sub:{en:"Every activity for today's session, in one place. Works on your phone, no app needed.",
+       es:"Todas las actividades de la sesión de hoy, en un solo lugar. Funciona en tu teléfono, sin apps."},
+  calloutBig:{en:"Tap the number", es:"Toca el número"},
+  callout:{en:"your facilitator calls out. Each one opens on your phone.", es:"que indique el facilitador. Cada uno se abre en tu teléfono."},
+  foot:{en:"Bookmark this page. You can come back to any activity anytime.",
+        es:"Guarda esta página. Puedes volver a cualquier actividad cuando quieras."}
+};
+const ACTS=[
+  { n:1, color:"#B67A1E", href:"westhill-udl-board.html",
+    t:{en:"Diagnose the classroom", es:"Diagnostica el aula"},
+    d:{en:"Five students, five labels. Name the barrier each one hit.", es:"Cinco estudiantes, cinco etiquetas. Nombra la barrera de cada uno."},
+    act:{en:"Act 1 · Engage", es:"Acto 1 · Enganchar"} },
+  { n:2, color:"#1B5B94", href:"westhill-udl-content-vs-skill.html",
+    t:{en:"Content or skill?", es:"¿Contenido o habilidad?"},
+    d:{en:"A guided walk-through: name the goal, and check the test measures it.", es:"Un recorrido guiado: nombra el objetivo y verifica que la prueba lo mida."},
+    act:{en:"Act 2 · Discover", es:"Acto 2 · Descubrir"} },
+  { n:3, color:"#2E9BE6", href:"westhill-udl-explore.html",
+    t:{en:"Explore UDL", es:"Explora el DUA"},
+    d:{en:"Watch a three-minute intro, then pick a couple of routes.", es:"Mira una intro de tres minutos y elige un par de rutas."},
+    act:{en:"Act 2 · Discover", es:"Acto 2 · Descubrir"} },
+  { n:4, color:"#1f7a4d", href:"westhill-udl-guidelines.html",
+    t:{en:"The UDL Guidelines", es:"Las Pautas del DUA"},
+    d:{en:"Explore the three CAST principles and add ramps to real scenarios.", es:"Explora los tres principios de CAST y agrega rampas a escenarios reales."},
+    act:{en:"Act 3 · Name it", es:"Acto 3 · Nombrarlo"} },
+  { n:5, color:"#0d1e3a", href:"westhill-udl-escape.html",
+    t:{en:"Escape the classroom", es:"Escapa del aula"},
+    d:{en:"In threes: ten locks, then record your answer and upload it.", es:"En tríos: diez candados, luego graben su respuesta y súbanla."},
+    act:{en:"Act 4 · Apply", es:"Acto 4 · Aplicar"} }
+];
+function render(){
+  const w=document.getElementById("wrap");
+  let h='<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
+    '<div class="langtog"><button data-l="en" class="'+(L=="en"?"on":"")+'">EN</button><button data-l="es" class="'+(L=="es"?"on":"")+'">ES</button></div></div>'+
+    '<h1>'+T(UI.title)+'</h1><p class="sub">'+T(UI.sub)+'</p>'+
+    '<div class="callout"><span class="big">'+T(UI.calloutBig)+'</span><span>'+T(UI.callout)+'</span></div>';
+  ACTS.forEach(a=>{
+    h+='<a class="card" href="'+a.href+'"><div class="num" style="background:'+a.color+';">'+a.n+'</div>'+
+       '<div class="body"><div class="t">'+T(a.t)+'</div><div class="d">'+T(a.d)+'</div><div class="act">'+T(a.act)+'</div></div></a>';
+  });
+  h+='<p class="foot">'+T(UI.foot)+'</p>';
+  w.innerHTML=h;
+  document.querySelectorAll(".langtog button").forEach(b=>b.onclick=()=>{ L=b.dataset.l; render(); });
+}
+render();
+</script>
+</body>
+</html>
