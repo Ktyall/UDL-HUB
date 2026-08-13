@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnose the Impossible Classroom · UDL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{ --paper:#F3F6F9; --ink:#141c24; --card:#fff; --blue:#1B5B94; --blue-d:#123f68; --sky:#2E9BE6;
+    --ok:#1f7a4d; --line:rgba(20,28,36,.15); }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; line-height:1.45;
+    padding:22px 16px 60px; display:flex; justify-content:center; }
+  .wrap{ width:100%; max-width:620px; }
+  .toprow{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .kick{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); }
+  .langtog{ display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
+  .langtog button{ font-family:'Space Mono',monospace; font-weight:700; font-size:12px; border:none; background:none; padding:7px 12px; cursor:pointer; color:#8a929b; }
+  .langtog button.on{ background:var(--blue); color:#fff; }
+  h1{ font-family:'Poppins',sans-serif; font-weight:800; font-size:clamp(27px,7vw,40px); line-height:1.03; letter-spacing:-.02em; margin:.14em 0 .3em; }
+  .lede{ font-size:15px; color:#4a545e; margin:0 0 4px; } .lede b{ color:var(--ink); }
+  .board{ position:sticky; top:8px; z-index:5; background:#fff; border:1.5px solid var(--line); border-radius:14px;
+    padding:11px 15px; margin:16px 0; box-shadow:0 4px 14px rgba(20,40,70,.08); display:flex; align-items:center; gap:12px; }
+  .progress{ flex:1; height:10px; border-radius:8px; background:#e5eaef; overflow:hidden; }
+  .progress>span{ display:block; height:100%; width:0; background:var(--blue); transition:width .3s; }
+  .count{ font-family:'Space Mono',monospace; font-weight:700; font-size:14px; color:var(--blue); white-space:nowrap; }
+
+  .stu{ background:#fff; border:1.5px solid var(--line); border-left:5px solid var(--blue); border-radius:14px; padding:15px 16px; margin-bottom:12px; }
+  .stu.done{ border-left-color:var(--ok); }
+  .who{ font-family:'Playfair Display',serif; font-weight:700; font-size:23px; }
+  .said{ font-family:'Playfair Display',serif; font-style:italic; color:#6c7681; font-size:16px; margin-left:8px; }
+  .scene{ font-size:15px; color:#41525e; margin:8px 0 12px; }
+  .stem{ font-size:16px; color:#28313a; margin-bottom:7px; } .stem b{ font-family:'Poppins'; }
+  .stu input{ width:100%; font-family:'Inter'; font-size:16px; padding:11px 13px; border:1.5px solid var(--line); border-radius:10px; }
+  .stu input:focus{ outline:none; border-color:var(--sky); box-shadow:0 0 0 3px rgba(46,155,230,.18); }
+
+  .done-btn{ margin-top:8px; width:100%; font-family:'Poppins'; font-weight:700; font-size:16px; border:none; border-radius:12px;
+    background:var(--blue); color:#fff; padding:14px; cursor:pointer; } .done-btn[disabled]{ opacity:.5; cursor:not-allowed; }
+  .final{ border:2.5px solid var(--ok); border-radius:18px; padding:24px 20px; background:rgba(31,122,77,.06); }
+  .final h2{ font-family:'Poppins'; font-weight:800; font-size:21px; color:var(--ok); margin:0 0 4px; }
+  .final p{ font-size:14px; color:#41525e; margin:.2em 0 14px; }
+  .sent{ background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; font-size:16px; line-height:1.35; }
+  .sent b{ font-family:'Playfair Display',serif; }
+  .again{ margin-top:12px; font-family:'Inter'; font-size:13px; color:#6c7681; background:none; border:none; text-decoration:underline; cursor:pointer; }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<script>
+let L="en"; const T=o=>o[L];
+const UI={
+  kick:{en:"UDL · Westhill · Diagnose", es:"DUA · Westhill · Diagnóstico"},
+  title:{en:"Diagnose the classroom", es:"Diagnostiquen el aula"},
+  intro:{en:"On your own or with the person beside you. For each of the five students, finish the sentence. The facilitator will call on a few to read one aloud.",
+         es:"Solos o con quien tienen al lado. Para cada uno de los cinco estudiantes, completen la frase. El facilitador pedirá a algunos que lean una en voz alta."},
+  count:{en:"of 5 diagnosed", es:"de 5 diagnosticados"},
+  stem:{en:n=>'The lesson didn\'t give <b>'+n+'</b> a…', es:n=>'A <b>'+n+'</b> la clase no le dio…'},
+  ph:{en:"…a reason / a way in / a way to show it", es:"…una razón / una entrada / una forma de mostrarlo"},
+  donebtn:{en:"See our diagnosis", es:"Ver nuestro diagnóstico"},
+  finh:{en:"Your diagnosis", es:"Su diagnóstico"},
+  finp:{en:"Notice: none of them was the difficult one. If the facilitator calls on you, read one aloud.",
+        es:"Fíjense: ninguno era el difícil. Si el facilitador los llama, lean una en voz alta."},
+  again:{en:"Start over", es:"Empezar de nuevo"}
+};
+const STUDENTS=[
+  { name:"Emi",
+    said:{en:"\"wasn't paying attention.\"", es:"\"no puso atención.\""},
+    scene:{en:"She never knew why the task mattered, or what it was for.", es:"Nunca supo por qué importaba la tarea, ni para qué servía."} },
+  { name:"Beto",
+    said:{en:"\"couldn't sit still.\"", es:"\"no se quedó quieto.\""},
+    scene:{en:"Ninety minutes, one seat, one pace, no movement.", es:"Noventa minutos, un asiento, un ritmo, sin movimiento."} },
+  { name:"Lupita",
+    said:{en:"\"wouldn't participate.\"", es:"\"no quiso participar.\""},
+    scene:{en:"She knew it, but the only way to show it was to speak at the front.", es:"Lo sabía, pero la única forma de mostrarlo era hablar al frente."} },
+  { name:"Santi",
+    said:{en:"\"didn't get the instructions.\"", es:"\"no entendió la instrucción.\""},
+    scene:{en:"The instructions were said once, fast, out loud, with nothing to look at.", es:"La indicación se dio una vez, rápida, hablada y sin nada que mirar."} },
+  { name:"Naia",
+    said:{en:"\"finished early and got bored.\"", es:"\"terminó y se aburrió.\""},
+    scene:{en:"She finished in five minutes and had nowhere else to go.", es:"Terminó en cinco minutos y no tenía a dónde seguir."} }
+];
+let vals=new Array(5).fill(""), done=false;
+function render(){
+  const w=document.getElementById("wrap");
+  const head='<a href="index.html" style="display:inline-block;font-weight:700;font-size:12px;letter-spacing:.05em;color:#1B5B94;text-decoration:none;margin-bottom:12px;">‹ '+(L=="es"?"Actividades":"Activities")+'</a>'+
+    '<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
+    '<div class="langtog"><button data-l="en" class="'+(L=="en"?"on":"")+'">EN</button><button data-l="es" class="'+(L=="es"?"on":"")+'">ES</button></div></div>'+
+    '<h1>'+T(UI.title)+'</h1><p class="lede">'+T(UI.intro)+'</p>';
+  if(done){
+    const rows=STUDENTS.map((s,i)=>'<div class="sent">'+T(UI.stem)(s.name)+' '+esc(vals[i])+'</div>').join("");
+    w.innerHTML=head+'<div class="board"><div class="progress"><span style="width:100%"></span></div><div class="count">5 / 5</div></div>'+
+      '<div class="final"><h2>'+T(UI.finh)+'</h2><p>'+T(UI.finp)+'</p>'+rows+'<button class="again" id="again">'+T(UI.again)+'</button></div>';
+    bind(); document.getElementById("again").onclick=()=>{ done=false; render(); }; return;
+  }
+  const filled=vals.filter(v=>v.trim()).length;
+  let html=head+'<div class="board"><div class="progress"><span style="width:'+(filled/5*100)+'%"></span></div><div class="count"><span id="cnt">'+filled+'</span> '+T(UI.count)+'</div></div>';
+  STUDENTS.forEach((s,i)=>{
+    html+='<div class="stu'+(vals[i].trim()?' done':'')+'"><div><span class="who">'+s.name+'</span><span class="said">'+T(s.said)+'</span></div>'+
+      '<p class="scene">'+T(s.scene)+'</p>'+
+      '<p class="stem">'+T(UI.stem)(s.name)+'</p>'+
+      '<input type="text" data-i="'+i+'" value="'+esc(vals[i])+'" placeholder="'+T(UI.ph)+'" autocomplete="off"></div>';
+  });
+  html+='<button class="done-btn" id="donebtn"'+(filled<5?' disabled':'')+'>'+T(UI.donebtn)+'</button>';
+  w.innerHTML=html; bind();
+  w.querySelectorAll(".stu input").forEach(inp=>{
+    inp.oninput=()=>{ vals[+inp.dataset.i]=inp.value; const f=vals.filter(v=>v.trim()).length;
+      document.getElementById("cnt").textContent=f; w.querySelector(".progress>span").style.width=(f/5*100)+"%";
+      const db=document.getElementById("donebtn"); if(f>=5) db.removeAttribute("disabled"); else db.setAttribute("disabled","true");
+      inp.closest(".stu").classList.toggle("done", !!inp.value.trim());
+    };
+  });
+  document.getElementById("donebtn").onclick=()=>{ if(vals.filter(v=>v.trim()).length>=5){ done=true; render(); window.scrollTo({top:0,behavior:"smooth"}); } };
+}
+function bind(){ document.querySelectorAll(".langtog button").forEach(b=>b.onclick=()=>{ L=b.dataset.l; render(); }); }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+render();
+</script>
+</body>
+</html>

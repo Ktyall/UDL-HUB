@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore the UDL Guidelines · CAST 3.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{ --paper:#F3F6F9; --ink:#141c24; --blue:#1B5B94; --blue-d:#123f68; --navy:#0d1e3a; --sky:#2E9BE6;
+    --ok:#1f7a4d; --warn:#b4531a; --line:rgba(20,28,36,.15); }
+  *{ box-sizing:border-box; } html,body{ margin:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; line-height:1.45;
+    padding:20px 16px 70px; display:flex; justify-content:center; }
+  .wrap{ width:100%; max-width:600px; }
+  .toprow{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .kick{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--blue); }
+  .langtog{ display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
+  .langtog button{ font-family:'Space Mono',monospace; font-weight:700; font-size:12px; border:none; background:none; padding:7px 12px; cursor:pointer; color:#8a929b; }
+  .langtog button.on{ background:var(--blue); color:#fff; }
+  h1{ font-family:'Poppins',sans-serif; font-weight:800; font-size:clamp(23px,6vw,32px); line-height:1.05; letter-spacing:-.02em; margin:.15em 0 .1em; }
+  .lede{ font-size:15px; color:#4a545e; margin:6px 0 0; } .lede b{ color:var(--ink); }
+  .board{ position:sticky; top:6px; z-index:5; background:#fff; border:1.5px solid var(--line); border-radius:12px;
+    padding:9px 14px; margin:14px 0; display:flex; align-items:center; gap:12px; box-shadow:0 4px 14px rgba(20,40,70,.08); }
+  .progress{ flex:1; height:9px; border-radius:6px; background:#e5eaef; overflow:hidden; }
+  .progress>span{ display:block; height:100%; width:0; background:var(--blue); transition:width .35s; }
+  .count{ font-family:'Space Mono',monospace; font-weight:700; font-size:13px; color:var(--blue); white-space:nowrap; }
+
+  .bridge{ border-left:4px solid var(--sky); background:#eef5fb; border-radius:12px; padding:14px 16px; margin:14px 0; font-size:14.5px; line-height:1.5; color:#28313a; }
+  .bridge b{ color:var(--blue-d); font-family:'Poppins'; }
+  .bridge .bt{ font-family:'Space Mono'; font-size:11px; letter-spacing:.13em; text-transform:uppercase; color:var(--blue); display:block; margin-bottom:5px; }
+  .goalbox{ background:var(--navy); color:#eaf2fb; border-radius:14px; padding:16px 18px; margin:2px 0 14px; }
+  .goalbox .gt{ font-family:'Space Mono'; font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:#9db8d6; }
+  .goalbox .gv{ font-family:'Playfair Display',serif; font-size:19px; line-height:1.3; margin-top:5px; }
+
+  .pcard{ display:block; width:100%; text-align:left; background:#fff; border:1.5px solid var(--line); border-left:7px solid var(--acc,#1B5B94); border-radius:16px; padding:16px 18px; margin-bottom:13px; cursor:pointer; transition:.14s; box-shadow:0 4px 14px rgba(20,40,70,.06); }
+  .pcard:hover{ transform:translateY(-1px); box-shadow:0 9px 22px rgba(20,40,70,.11); }
+  .pcard .pn{ font-family:'Poppins'; font-weight:800; font-size:19px; color:var(--acc,#123f68); }
+  .pcard .pqt{ font-family:'Playfair Display',serif; font-style:italic; color:#5a6570; font-size:14px; margin-top:2px; }
+  .pcard .pmeta{ display:flex; align-items:center; justify-content:space-between; margin-top:12px; }
+  .pcard .dots{ display:flex; gap:5px; } .pdot{ width:9px; height:9px; border-radius:50%; background:#e0e5ea; } .pdot.on{ background:var(--acc,#1f7a4d); }
+  .pcard .go{ font-family:'Space Mono'; font-size:12px; font-weight:700; color:var(--acc,#1B5B94); }
+
+  .accbar{ height:6px; border-radius:6px; background:var(--acc,#1B5B94); width:60px; margin:2px 0 12px; }
+  .gcard{ display:block; width:100%; text-align:left; background:#fff; border:1.5px solid var(--line); border-left:5px solid var(--acc,#2E9BE6); border-radius:13px; padding:14px 16px; margin-bottom:10px; cursor:pointer; transition:.14s; }
+  .gcard:hover{ box-shadow:0 6px 16px rgba(20,40,70,.10); }
+  .gcard.done{ background:var(--accT,#f0f7f2); }
+  .gcard .gt{ font-family:'Poppins'; font-weight:700; font-size:16px; }
+  .gcard .gr{ font-family:'Space Mono'; font-size:10.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--acc,#8a929b); }
+  .gcard .gm{ font-size:14px; color:#4a545e; margin-top:3px; }
+  .gcard .chk{ float:right; color:var(--ok); font-weight:700; font-family:'Space Mono'; font-size:12px; }
+
+  .stepper{ display:flex; gap:6px; margin:13px 0 16px; }
+  .stepper i{ height:6px; border-radius:4px; flex:1; background:#e2e7ec; transition:.25s; } .stepper i.on{ background:var(--acc,#1B5B94); }
+  .section-h{ font-family:'Space Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--acc,#1B5B94); margin:2px 0 9px; }
+  .reading{ font-size:16.5px; line-height:1.55; color:#232b33; }
+  .story{ font-family:'Playfair Display',serif; font-style:italic; font-size:16.5px; line-height:1.55; color:#333; background:var(--accT,#f0f4f8); border-left:4px solid var(--acc,#2E9BE6); border-radius:12px; padding:15px 17px; }
+  .card{ background:#fff; border:1.5px solid var(--line); border-top:5px solid var(--acc,#1B5B94); border-radius:16px; padding:20px; box-shadow:0 6px 18px rgba(20,40,70,.07); }
+  .rowbadge{ display:inline-block; font-family:'Space Mono'; font-size:11px; font-weight:700; letter-spacing:.08em; padding:5px 11px; border-radius:999px; background:var(--accT,#e7eff7); color:var(--acc,#123f68); }
+  .gname{ font-family:'Poppins'; font-weight:800; font-size:23px; margin:10px 0 2px; color:#141c24; }
+  .ref{ margin:2px 0 6px; border:1.5px solid var(--line); border-radius:12px; overflow:hidden; background:#fcfdfe; }
+  .ref summary{ list-style:none; cursor:pointer; padding:12px 14px; font-family:'Space Mono'; font-weight:700; font-size:12px; letter-spacing:.05em; color:var(--acc,#1B5B94); }
+  .ref summary::-webkit-details-marker{ display:none; }
+  .ref[open] summary{ border-bottom:1px solid var(--line); }
+  .ref .refbody{ padding:13px 15px; font-size:15px; line-height:1.5; color:#333; }
+  .ref .refbody b{ font-family:'Poppins'; }
+
+  .ask{ font-family:'Poppins'; font-weight:700; font-size:16px; margin:4px 0 4px; }
+  .askhint{ font-size:13.5px; color:#6c7681; margin-bottom:10px; }
+  .move{ display:flex; gap:11px; align-items:flex-start; width:100%; text-align:left; border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:12px 14px; margin-bottom:9px; cursor:pointer; transition:.12s; font-size:15.5px; }
+  .move:hover{ border-color:var(--sky); }
+  .move .bx{ width:22px; height:22px; border-radius:6px; border:2px solid #c3cbd3; flex:none; margin-top:1px; display:flex; align-items:center; justify-content:center; font-size:14px; color:#fff; }
+  .move.sel .bx{ background:var(--blue); border-color:var(--blue); }
+  .move.fit-yes{ border-color:var(--ok); background:rgba(31,122,77,.08); }
+  .move.fit-yes .bx{ background:var(--ok); border-color:var(--ok); }
+  .move.miss{ border-color:var(--ok); border-style:dashed; }
+  .move.fit-no.sel{ border-color:#b9c1c9; background:#f1f3f5; }
+  .move .note{ display:block; font-size:12.5px; color:#5a6570; margin-top:4px; font-family:'Inter'; }
+  .move .note b{ color:var(--blue-d); font-family:'Space Mono'; font-size:11px; }
+
+  .nav{ margin-top:16px; display:flex; justify-content:space-between; gap:10px; align-items:center; }
+  .btn{ font-family:'Poppins'; font-weight:700; font-size:15px; border:none; border-radius:12px; background:var(--blue); color:#fff; padding:12px 20px; cursor:pointer; }
+  .btn[disabled]{ opacity:.4; cursor:not-allowed; } .btn.ghost{ background:#eef1f4; color:var(--blue-d); }
+  .btn.acc{ background:var(--acc,var(--blue)); }
+  .topnav{ display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
+  .navbtn{ font-family:'Poppins'; font-weight:700; font-size:14.5px; padding:12px 18px; border-radius:12px; background:#eef1f4; color:var(--blue-d); border:1.5px solid var(--line); cursor:pointer; display:inline-flex; align-items:center; gap:7px; }
+  .navbtn:hover{ background:#e2e8ee; }
+  .navbtn.home{ background:var(--blue); color:#fff; border-color:var(--blue); }
+  .navbtn.home:hover{ background:var(--blue-d); }
+  .scmeta{ display:flex; justify-content:space-between; align-items:center; margin:14px 0 9px; }
+  .sccount{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; color:#8a929b; }
+  .scene{ font-size:16.5px; line-height:1.5; color:#232b33; background:var(--accT,#f0f4f8); border-left:4px solid var(--acc,#2E9BE6); border-radius:12px; padding:15px 17px; margin-bottom:6px; }
+  .reflist{ margin:4px 0 2px; }
+  .reflist .rli{ font-size:14.5px; line-height:1.4; color:#41525e; padding:8px 0 8px 13px; border-left:3px solid var(--acc,#2E9BE6); margin:9px 0; }
+  .reflist .rli b{ font-family:'Poppins'; color:#141c24; }
+  .summary{ margin-top:13px; font-size:14.5px; line-height:1.45; padding:12px 14px; border-radius:12px; background:#f2f5f8; border-left:4px solid var(--blue); }
+  .summary b{ font-family:'Poppins'; }
+  .backline{ background:none; border:none; color:var(--blue); font-family:'Space Mono'; font-weight:700; font-size:12px; cursor:pointer; padding:6px 0; letter-spacing:.04em; }
+  .done-banner{ background:rgba(31,122,77,.10); border:1.5px solid var(--ok); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
+  .done-banner b{ font-family:'Poppins'; color:var(--ok); }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<script>
+let L="en"; const T=o=>o[L];
+const UI={
+  kick:{en:"UDL · Westhill · Explore the CAST Guidelines", es:"DUA · Westhill · Explora las Pautas de CAST"},
+  title:{en:"Explore the UDL Guidelines", es:"Explora las Pautas del DUA"},
+  sub:{en:"CAST, version 3.0 (2024). Three principles, nine guidelines. Read each principle, then sort a few classroom moves. About 15 minutes.",
+       es:"CAST, versión 3.0 (2024). Tres principios, nueve pautas. Lee cada principio y luego clasifica algunas acciones de aula. Unos 15 minutos."},
+  goalT:{en:"The goal of it all", es:"El objetivo de todo"},
+  goal:{en:"Learner agency: purposeful & reflective, resourceful & authentic, strategic & action-oriented.",
+        es:"Agencia del estudiante: con propósito y reflexión, con recursos y autenticidad, con estrategia y acción."},
+  explored:{en:"explored", es:"exploradas"},
+  open:{en:"Open →", es:"Abrir →"}, cont:{en:"Continue →", es:"Continuar →"},
+  reading:{en:"What it means", es:"Qué significa"}, moment:{en:"A classroom moment", es:"Un momento en el aula"},
+  ask:{en:"Which of these moves fit this guideline?", es:"¿Cuáles de estas acciones encajan con esta pauta?"},
+  askhint:{en:"Each fitting move is a ramp: it keeps the goal and opens a path. Tap all that fit, then check. Some belong to other guidelines you'll meet.", es:"Cada acción que encaja es una rampa: mantiene el objetivo y abre un camino. Toca todas las que encajen y revisa. Algunas pertenecen a otras pautas que verás después."},
+  bridgeT:{en:"Picking up where you left off",es:"Retomando donde lo dejaron"},
+  bridge:{en:"You just did two things: you named the <b>goal</b> (is the standard content or a skill?) and you spotted when a test measures the <b>wrong thing</b> (the barrier). The nine guidelines here are the <b>ramps</b>: proven ways to keep that goal firm while opening more paths to it. A ramp never lowers the standard.",
+          es:"Acaban de hacer dos cosas: nombraron el <b>objetivo</b> (¿el estándar es contenido o habilidad?) y detectaron cuándo una prueba mide <b>lo equivocado</b> (la barrera). Las nueve pautas de aquí son las <b>rampas</b>: formas probadas de mantener firme ese objetivo mientras abren más caminos. Una rampa nunca baja el estándar."},
+  check:{en:"Check my picks", es:"Revisar"},
+  backHome:{en:"‹ All principles", es:"‹ Todos los principios"},
+  backPr:{en:"‹ Back", es:"‹ Volver"},
+  next:{en:"Next guideline →", es:"Siguiente pauta →"},
+  toPr:{en:"Back to this principle", es:"Volver a este principio"},
+  seeAction:{en:"See it in action →", es:"Verlo en el aula →"},
+  tryIt:{en:"Now you try →", es:"Ahora prueben →"},
+  ref:{en:"Reference: what this guideline means", es:"Referencia: qué significa esta pauta"},
+  back:{en:"Back", es:"Atrás"},
+  readH:{en:"Read", es:"Leer"},
+  threeG:{en:"The three guidelines here", es:"Las tres pautas aquí"},
+  tryP:{en:"Add some ramps →", es:"Agregar rampas →"},
+  allP:{en:"⌂ All principles", es:"⌂ Todos los principios"},
+  doneTag:{en:"Explored ✓", es:"Explorado ✓"},
+  toAll:{en:"‹ Back to all principles", es:"‹ Volver a todos los principios"},
+  scOf:{en:"Scenario", es:"Escenario"}, of4:{en:"of 4", es:"de 4"},
+  askRamp:{en:"How would you open the path? Choose a ramp.", es:"¿Cómo abrirían el camino? Elijan una rampa."},
+  scHint:{en:"There's no trap here. Pick what you'd try, and we'll talk it through.", es:"Aquí no hay trampa. Elijan lo que intentarían y lo comentamos."},
+  nextSc:{en:"Next scenario →", es:"Siguiente escenario →"},
+  finishP:{en:"Done with this principle →", es:"Listo con este principio →"},
+  fitLine:{en:"These belong to this principle. A dashed one fits too. The greyed ones really belong to another principle (noted).",
+           es:"Estas pertenecen a este principio. Una punteada también encaja. Las grises pertenecen a otro principio (indicado)."},
+  allDone:{en:"You've explored all nine. Nicely done.", es:"Ya exploraste las nueve. Bien hecho."},
+  homeCta:{en:"Keep exploring, or revisit any principle below.", es:"Sigue explorando o vuelve a cualquier principio."}
+};
+
+const DATA=[
+ { id:"eng", name:{en:"Engagement",es:"Implicación"}, qt:{en:"the WHY of learning · the affective network",es:"el PORQUÉ · la red afectiva"},
+   intro:{en:"Engagement is the why of learning. It's how we spark interest, keep effort alive, and help students manage the emotions that learning stirs up.",
+          es:"La implicación es el porqué del aprendizaje. Es cómo despertamos el interés, sostenemos el esfuerzo y ayudamos a manejar las emociones que el aprendizaje provoca."},
+   moment:{en:"On day one, Ms. Rivera asks each student one thing they could teach the class. The boy who 'never talks' lights up about fixing bikes, so she ties the unit's ratios to gear sizes. He's in.",
+           es:"El primer día, la maestra Rivera pregunta a cada quien algo que podría enseñarle al grupo. El niño que 'nunca habla' se emociona con arreglar bicicletas, y ella conecta las razones del tema con los engranes. Ya está dentro."},
+   scenarios:[
+     { lvl:{en:"Preschool",es:"Preescolar"}, scene:{en:"During circle time, a few children drift off and stop taking part.",es:"En el círculo, algunos niños se distraen y dejan de participar."},
+       opts:[
+        {best:true, t:{en:"Let each child pick the next song or story.",es:"Dejar que cada niño elija la siguiente canción o cuento."}, fb:{en:"Yes. A small, real choice pulls them back in. That's Welcoming Interests & Identities.",es:"Sí. Una elección pequeña y real los reengancha. Eso es Bienvenida a intereses e identidades."}},
+        {best:false, t:{en:"Ask them to sit still and keep listening.",es:"Pedirles que se queden quietos y sigan escuchando."}, fb:{en:"Understandable, but that pushes on the child, not the barrier. A ramp opens a way in.",es:"Comprensible, pero eso presiona al niño, no la barrera. Una rampa abre una entrada."}},
+        {best:false, t:{en:"Move faster to keep their attention.",es:"Ir más rápido para retener su atención."}, fb:{en:"Speed rarely rebuilds interest. Offering a choice does.",es:"La prisa rara vez recupera el interés. Ofrecer una elección sí."}}
+       ]},
+     { lvl:{en:"Elementary",es:"Primaria"}, scene:{en:"Students groan when you assign the weekly reading response.",es:"Los estudiantes se quejan cuando asignas la respuesta de lectura semanal."},
+       opts:[
+        {best:true, t:{en:"Let them choose which character to write about and why it matters to them.",es:"Que elijan sobre qué personaje escribir y por qué les importa."}, fb:{en:"Yes. Choice plus personal relevance is the ramp here.",es:"Sí. Elección más relevancia personal es la rampa aquí."}},
+        {best:false, t:{en:"Assign a longer response so they take it seriously.",es:"Asignar una respuesta más larga para que la tomen en serio."}, fb:{en:"More of the same work isn't a ramp. Relevance and choice are.",es:"Más de lo mismo no es una rampa. La relevancia y la elección sí."}},
+        {best:false, t:{en:"Take points off for complaining.",es:"Quitar puntos por quejarse."}, fb:{en:"That manages behavior, not engagement. Open a path they want to walk.",es:"Eso maneja la conducta, no la implicación. Abre un camino que quieran recorrer."}}
+       ]},
+     { lvl:{en:"Middle",es:"Secundaria"}, scene:{en:"A student says, ‘This is boring. Why do we even learn this?’",es:"Un estudiante dice: ‘Esto es aburrido. ¿Para qué aprendemos esto?’"},
+       opts:[
+        {best:true, t:{en:"Make the purpose visible and tie it to something they care about.",es:"Hacer visible el propósito y conectarlo con algo que les importe."}, fb:{en:"Yes. A clear, relevant purpose is the ramp. That's Sustaining Effort & Persistence.",es:"Sí. Un propósito claro y relevante es la rampa. Eso es Sostener el esfuerzo."}},
+        {best:false, t:{en:"Tell them it will be on the test.",es:"Decirles que vendrá en el examen."}, fb:{en:"That's a threat, not a purpose. Meaning is what sustains effort.",es:"Eso es una amenaza, no un propósito. El sentido es lo que sostiene el esfuerzo."}},
+        {best:false, t:{en:"Ignore it and keep going.",es:"Ignorarlo y seguir."}, fb:{en:"The question is a gift. Answering it with real purpose opens the path.",es:"La pregunta es un regalo. Responderla con propósito real abre el camino."}}
+       ]},
+     { lvl:{en:"High school",es:"Bachillerato"}, scene:{en:"Seniors are coasting, doing the bare minimum on the essay.",es:"Los de último año van en automático, con lo mínimo en el ensayo."},
+       opts:[
+        {best:true, t:{en:"Offer an authentic topic or audience, and co-build the success criteria.",es:"Ofrecer un tema o público auténtico y co-construir los criterios de éxito."}, fb:{en:"Yes. Autonomy and authenticity raise investment without lowering the bar.",es:"Sí. La autonomía y la autenticidad suben el compromiso sin bajar la exigencia."}},
+        {best:false, t:{en:"Add stricter deadlines and penalties.",es:"Agregar plazos y castigos más estrictos."}, fb:{en:"Pressure isn't a ramp. Ownership is.",es:"La presión no es una rampa. La apropiación sí."}},
+        {best:false, t:{en:"Lower the grade and move on.",es:"Bajar la calificación y seguir."}, fb:{en:"That measures the problem instead of opening a path through it.",es:"Eso mide el problema en vez de abrir un camino."}}
+       ]}
+   ],
+   gl:[
+    { name:{en:"Welcoming Interests & Identities (G7)",es:"Bienvenida a intereses e identidades (P7)"}, row:{en:"Access",es:"Acceso"},
+      m:{en:"Hook learners through choice, relevance, joy, and belonging.",es:"Engancha con elección, relevancia, alegría y pertenencia."},
+      reading:{en:"Engagement starts with belonging. Learners lean in when a task connects to who they are, offers real choice, and feels relevant, even joyful. This guideline is about hooking interest and honoring identity.",
+               es:"La implicación empieza con la pertenencia. Los estudiantes se enganchan cuando la tarea conecta con quiénes son, ofrece elección real y se siente relevante, incluso alegre. Esta pauta trata de captar el interés y honrar la identidad."},
+      story:{en:"On day one, Ms. Rivera skips the syllabus and asks each student one thing they could teach the class. The boy who 'never talks' lights up about fixing bikes, so she ties the unit's ratios to gear sizes. He's in.",
+             es:"El primer día, la maestra Rivera se salta el temario y pregunta a cada quien algo que podría enseñarle al grupo. El niño que 'nunca habla' se emociona hablando de arreglar bicicletas, así que ella conecta las razones del tema con los tamaños de engranes. Ya está dentro."},
+      moves:[
+        {t:{en:"Offer a choice of topic within the unit.",es:"Ofrecer elección de tema dentro de la unidad."}, fit:true, note:{en:"Choice & autonomy (7.1).",es:"Elección y autonomía (7.1)."}},
+        {t:{en:"Open with a personal question before the academic one.",es:"Abrir con una pregunta personal antes de la académica."}, fit:true, note:{en:"Relevance & identity (7.2).",es:"Relevancia e identidad (7.2)."}},
+        {t:{en:"Invite students to bring examples from home.",es:"Invitar a traer ejemplos de casa."}, fit:true, note:{en:"Authenticity & identity.",es:"Autenticidad e identidad."}},
+        {t:{en:"Give a timed drill of forty problems.",es:"Dar una serie cronometrada de cuarenta problemas."}, fit:false, note:{en:"Really about fluency, not interest.",es:"En realidad es fluidez, no interés."}},
+        {t:{en:"Turn on captions for the video.",es:"Activar los subtítulos del video."}, fit:false, note:{en:"That's Perception, in Representation.",es:"Eso es Percepción, en Representación."}}
+      ]},
+    { name:{en:"Sustaining Effort & Persistence (G8)",es:"Sostener el esfuerzo y la persistencia (P8)"}, row:{en:"Support",es:"Apoyo"},
+      m:{en:"Keep them going: clear goals, right challenge, collaboration, feedback.",es:"Mantén el impulso: metas claras, reto adecuado, colaboración, retroalimentación."},
+      reading:{en:"Interest gets them started; persistence keeps them going. This guideline sustains effort with clear goals, the right level of challenge, collaboration, a sense of belonging, and feedback students can act on.",
+               es:"El interés los inicia; la persistencia los mantiene. Esta pauta sostiene el esfuerzo con metas claras, el reto adecuado, colaboración, sentido de pertenencia y retroalimentación que pueden usar."},
+      story:{en:"Twenty minutes in, energy dips. Mr. Ortiz shows the goal again in plain words, pairs everyone up, and gives one clear next step instead of a grade. The room comes back.",
+             es:"A los veinte minutos baja la energía. El maestro Ortiz muestra la meta otra vez en palabras sencillas, forma parejas y da un paso siguiente claro en lugar de una calificación. El grupo regresa."},
+      moves:[
+        {t:{en:"Co-build the success criteria with the class.",es:"Co-construir los criterios de éxito con el grupo."}, fit:true, note:{en:"Meaning & purpose of goals (8.1).",es:"Sentido y propósito de las metas (8.1)."}},
+        {t:{en:"Give feedback the student can act on right away.",es:"Dar retroalimentación que el estudiante pueda usar de inmediato."}, fit:true, note:{en:"Action-oriented feedback (8.5).",es:"Retroalimentación accionable (8.5)."}},
+        {t:{en:"Set up a peer team for a hard task.",es:"Formar un equipo para una tarea difícil."}, fit:true, note:{en:"Collaboration & community (8.3).",es:"Colaboración y comunidad (8.3)."}},
+        {t:{en:"Enlarge the font on the handout.",es:"Agrandar la letra del material."}, fit:false, note:{en:"That's Perception, in Representation.",es:"Eso es Percepción, en Representación."}},
+        {t:{en:"Let a student type instead of handwrite.",es:"Permitir teclear en vez de escribir a mano."}, fit:false, note:{en:"That's Interaction, in Action & Expression.",es:"Eso es Interacción, en Acción y Expresión."}}
+      ]},
+    { name:{en:"Emotional Capacity (G9)",es:"Capacidad emocional (P9)"}, row:{en:"Executive",es:"Ejecutivo"},
+      m:{en:"Build self-awareness, coping, reflection, and empathy.",es:"Desarrolla autoconciencia, manejo emocional, reflexión y empatía."},
+      reading:{en:"Learning runs on emotion. This guideline helps students recognize feelings and beliefs, manage frustration, reflect on their learning, and build empathy, so they can keep going when it gets hard.",
+               es:"El aprendizaje se mueve por la emoción. Esta pauta ayuda a reconocer sentimientos y creencias, manejar la frustración, reflexionar y desarrollar empatía, para seguir adelante cuando cuesta."},
+      story:{en:"Before the test, Ms. Kim asks for one worry and one strength. A student who usually freezes writes, 'I panic, but I know the first step.' They start there.",
+             es:"Antes del examen, la maestra Kim pide una preocupación y una fortaleza. Un estudiante que suele bloquearse escribe: 'Me da pánico, pero sé el primer paso.' Empiezan por ahí."},
+      moves:[
+        {t:{en:"Teach a simple routine for handling frustration.",es:"Enseñar una rutina sencilla para manejar la frustración."}, fit:true, note:{en:"Awareness & coping (9.2).",es:"Conciencia y manejo (9.2)."}},
+        {t:{en:"Build in a short self-reflection after a task.",es:"Incluir una breve autorreflexión tras la tarea."}, fit:true, note:{en:"Reflection (9.3).",es:"Reflexión (9.3)."}},
+        {t:{en:"Use restorative practices after a conflict.",es:"Usar prácticas restaurativas tras un conflicto."}, fit:true, note:{en:"Empathy & restorative practices (9.4).",es:"Empatía y prácticas restaurativas (9.4)."}},
+        {t:{en:"Offer a choice of essay, video, or poster.",es:"Ofrecer elegir entre ensayo, video o cartel."}, fit:false, note:{en:"That's Expression, in Action & Expression.",es:"Eso es Expresión, en Acción y Expresión."}},
+        {t:{en:"Read the text aloud while showing it.",es:"Leer el texto en voz alta mientras se muestra."}, fit:false, note:{en:"That's Perception, in Representation.",es:"Eso es Percepción, en Representación."}}
+      ]}
+   ]},
+ { id:"rep", name:{en:"Representation",es:"Representación"}, qt:{en:"the WHAT of learning · the recognition network",es:"el QUÉ · la red de reconocimiento"},
+   intro:{en:"Representation is the what of learning. It's how we present information so every student can perceive it, understand the language, and build real knowledge.",
+          es:"La representación es el qué del aprendizaje. Es cómo presentamos la información para que cada estudiante pueda percibirla, entender el lenguaje y construir conocimiento real."},
+   moment:{en:"Two students never seemed to follow the videos. Captions went on and the reading got an audio version, and suddenly both kept up. The content never changed.",
+           es:"Dos estudiantes nunca parecían seguir los videos. Se activaron los subtítulos y la lectura tuvo versión en audio, y de pronto ambos siguieron el ritmo. El contenido no cambió."},
+   scenarios:[
+     { lvl:{en:"Preschool",es:"Preescolar"}, scene:{en:"At story time, some children can't follow the words on their own.",es:"En la hora del cuento, algunos niños no pueden seguir solo las palabras."},
+       opts:[
+        {best:true, t:{en:"Add pictures and gestures as you read.",es:"Agregar imágenes y gestos mientras lees."}, fb:{en:"Yes. Now they can perceive the story more than one way. That's Perception.",es:"Sí. Ahora perciben el cuento de más de una forma. Eso es Percepción."}},
+        {best:false, t:{en:"Read the same words a bit faster.",es:"Leer las mismas palabras un poco más rápido."}, fb:{en:"Same single channel, less time. A ramp adds a way to perceive.",es:"El mismo canal, menos tiempo. Una rampa suma una forma de percibir."}},
+        {best:false, t:{en:"Repeat the words more loudly.",es:"Repetir las palabras más fuerte."}, fb:{en:"Volume isn't access. Images and gestures are.",es:"El volumen no es acceso. Las imágenes y los gestos sí."}}
+       ]},
+     { lvl:{en:"Elementary",es:"Primaria"}, scene:{en:"Several students stall on a science worksheet full of new terms.",es:"Varios estudiantes se atoran en una hoja de ciencias llena de términos nuevos."},
+       opts:[
+        {best:true, t:{en:"Pre-teach the key words with images first.",es:"Enseñar antes las palabras clave con imágenes."}, fb:{en:"Yes. The words were the wall. That's Language & Symbols.",es:"Sí. Las palabras eran el muro. Eso es Lenguaje y símbolos."}},
+        {best:false, t:{en:"Give them another worksheet like it.",es:"Darles otra hoja igual."}, fb:{en:"More of the same barrier. Clarify the language instead.",es:"Más de la misma barrera. Mejor aclara el lenguaje."}},
+        {best:false, t:{en:"Tell them to look each word up.",es:"Decirles que busquen cada palabra."}, fb:{en:"That adds load. Pre-teaching with images opens the path.",es:"Eso añade carga. Enseñar con imágenes abre el camino."}}
+       ]},
+     { lvl:{en:"Middle",es:"Secundaria"}, scene:{en:"A dense history chapter loses half the class.",es:"Un capítulo denso de historia pierde a la mitad del grupo."},
+       opts:[
+        {best:true, t:{en:"Offer the same content as a short video and a visual timeline too.",es:"Ofrecer el mismo contenido como video corto y línea de tiempo visual."}, fb:{en:"Yes. Same content, more ways to perceive it. That's Perception.",es:"Sí. El mismo contenido, más formas de percibirlo. Eso es Percepción."}},
+        {best:false, t:{en:"Assign more pages to read.",es:"Asignar más páginas de lectura."}, fb:{en:"That widens the gap. Multiple formats close it.",es:"Eso amplía la brecha. Varios formatos la cierran."}},
+        {best:false, t:{en:"Give a harder quiz to make them read.",es:"Poner un examen más difícil para obligarlos a leer."}, fb:{en:"Pressure isn't access. Another format is.",es:"La presión no es acceso. Otro formato sí."}}
+       ]},
+     { lvl:{en:"High school",es:"Bachillerato"}, scene:{en:"Students misread a primary source and get lost.",es:"Los estudiantes malinterpretan una fuente primaria y se pierden."},
+       opts:[
+        {best:true, t:{en:"Activate prior knowledge and highlight the big idea before reading.",es:"Activar lo previo y resaltar la idea grande antes de leer."}, fb:{en:"Yes. You give them hooks to hang the new text on. That's Building Knowledge.",es:"Sí. Les das ganchos para colgar el texto nuevo. Eso es Construcción de conocimiento."}},
+        {best:false, t:{en:"Just tell them what it means.",es:"Solo decirles qué significa."}, fb:{en:"That removes the thinking. A ramp supports it instead.",es:"Eso quita el pensamiento. Una rampa lo apoya."}},
+        {best:false, t:{en:"Move on to the next source.",es:"Pasar a la siguiente fuente."}, fb:{en:"The barrier stays. Building background opens the path.",es:"La barrera queda. Construir contexto abre el camino."}}
+       ]}
+   ],
+   gl:[
+    { name:{en:"Perception (G1)",es:"Percepción (P1)"}, row:{en:"Access",es:"Acceso"},
+      m:{en:"Make information perceivable in more than one way.",es:"Haz la información perceptible de más de una forma."},
+      reading:{en:"If students can't perceive the information, they can't learn it. This guideline makes content available in more than one way, through sight, sound, and displays students can adjust.",
+               es:"Si los estudiantes no pueden percibir la información, no pueden aprenderla. Esta pauta ofrece el contenido de más de una forma: vista, sonido y una presentación que pueden ajustar."},
+      story:{en:"Two students never seemed to follow the videos. Captions went on and the reading got an audio version, and suddenly both kept up. Nothing about the content changed.",
+             es:"Dos estudiantes nunca parecían seguir los videos. Se activaron los subtítulos y la lectura tuvo versión en audio, y de pronto ambos siguieron el ritmo. El contenido no cambió en nada."},
+      moves:[
+        {t:{en:"Turn on captions for every video.",es:"Activar subtítulos en cada video."}, fit:true, note:{en:"Ways to perceive (1.2).",es:"Formas de percibir (1.2)."}},
+        {t:{en:"Offer the reading as audio too.",es:"Ofrecer la lectura también en audio."}, fit:true, note:{en:"Ways to perceive (1.2).",es:"Formas de percibir (1.2)."}},
+        {t:{en:"Let students enlarge the font and change contrast.",es:"Permitir agrandar la letra y cambiar el contraste."}, fit:true, note:{en:"Customize the display (1.1).",es:"Personalizar la presentación (1.1)."}},
+        {t:{en:"Give a choice of essay or podcast.",es:"Ofrecer elegir entre ensayo o pódcast."}, fit:false, note:{en:"That's Expression, in Action & Expression.",es:"Eso es Expresión, en Acción y Expresión."}},
+        {t:{en:"Open with a personal question.",es:"Abrir con una pregunta personal."}, fit:false, note:{en:"That's Engagement.",es:"Eso es Implicación."}}
+      ]},
+    { name:{en:"Language & Symbols (G2)",es:"Lenguaje y símbolos (P2)"}, row:{en:"Support",es:"Apoyo"},
+      m:{en:"Make vocabulary, symbols, and language clear.",es:"Aclara vocabulario, símbolos y lenguaje."},
+      reading:{en:"Words, symbols, and notation can be barriers of their own. This guideline makes language clear: pre-teaching vocabulary, unpacking symbols, and honoring students' home languages.",
+               es:"Las palabras, los símbolos y la notación pueden ser barreras en sí mismos. Esta pauta aclara el lenguaje: enseñar vocabulario, explicar símbolos y honrar las lenguas del hogar."},
+      story:{en:"The words, not the science, were the wall. After five key terms were pre-taught with pictures, the same 'hard' text became readable, and a newcomer answered first.",
+             es:"Las palabras, no la ciencia, eran el muro. Tras enseñar cinco términos clave con imágenes, el mismo texto 'difícil' se volvió legible, y una estudiante recién llegada respondió primero."},
+      moves:[
+        {t:{en:"Pre-teach key vocabulary with images.",es:"Enseñar el vocabulario clave con imágenes."}, fit:true, note:{en:"Clarify vocabulary (2.1).",es:"Aclarar vocabulario (2.1)."}},
+        {t:{en:"Define every symbol before using it.",es:"Definir cada símbolo antes de usarlo."}, fit:true, note:{en:"Support decoding (2.2).",es:"Apoyar la decodificación (2.2)."}},
+        {t:{en:"Let bilingual students use a home-language glossary.",es:"Permitir un glosario en la lengua del hogar."}, fit:true, note:{en:"Across languages (2.3).",es:"Entre lenguas (2.3)."}},
+        {t:{en:"Set up a peer team for a hard task.",es:"Formar un equipo para una tarea difícil."}, fit:false, note:{en:"That's Engagement (collaboration).",es:"Eso es Implicación (colaboración)."}},
+        {t:{en:"Let a student record their answer.",es:"Permitir grabar la respuesta."}, fit:false, note:{en:"That's Expression, in Action & Expression.",es:"Eso es Expresión, en Acción y Expresión."}}
+      ]},
+    { name:{en:"Building Knowledge (G3)",es:"Construcción de conocimiento (P3)"}, row:{en:"Executive",es:"Ejecutivo"},
+      m:{en:"Connect prior knowledge, patterns, and transfer.",es:"Conecta lo previo, los patrones y la transferencia."},
+      reading:{en:"New learning sticks when it connects. This guideline helps students link to prior knowledge, spot patterns and big ideas, and transfer what they learn to new situations.",
+               es:"El aprendizaje nuevo se fija cuando conecta. Esta pauta ayuda a enlazar con lo previo, ver patrones e ideas grandes, y transferir lo aprendido a situaciones nuevas."},
+      story:{en:"Instead of starting cold, Mr. Lee asks what students already know about tides. Their guesses become the hooks he hangs the new idea on, and it sticks.",
+             es:"En vez de empezar en frío, el maestro Lee pregunta qué saben ya sobre las mareas. Sus ideas se vuelven los ganchos donde cuelga el concepto nuevo, y se queda."},
+      moves:[
+        {t:{en:"Start by activating what they already know.",es:"Empezar activando lo que ya saben."}, fit:true, note:{en:"Connect prior knowledge (3.1).",es:"Conectar lo previo (3.1)."}},
+        {t:{en:"Highlight the big idea and the pattern, not just facts.",es:"Resaltar la idea grande y el patrón, no solo datos."}, fit:true, note:{en:"Patterns & big ideas (3.2).",es:"Patrones e ideas grandes (3.2)."}},
+        {t:{en:"Ask them to apply the idea to a new case.",es:"Pedir aplicar la idea a un caso nuevo."}, fit:true, note:{en:"Transfer (3.4).",es:"Transferencia (3.4)."}},
+        {t:{en:"Enlarge the font on the slides.",es:"Agrandar la letra de las diapositivas."}, fit:false, note:{en:"That's Perception (1.1).",es:"Eso es Percepción (1.1)."}},
+        {t:{en:"Offer a choice of topic.",es:"Ofrecer elección de tema."}, fit:false, note:{en:"That's Engagement.",es:"Eso es Implicación."}}
+      ]}
+   ]},
+ { id:"act", name:{en:"Action & Expression",es:"Acción y Expresión"}, qt:{en:"the HOW of learning · the strategic network",es:"el CÓMO · la red estratégica"},
+   intro:{en:"Action & Expression is the how of learning. It's how students act on the work, show what they know in more than one way, and plan their own path through a task.",
+          es:"Acción y Expresión es el cómo del aprendizaje. Es cómo los estudiantes actúan sobre el trabajo, muestran lo que saben de más de una forma y planean su propio camino."},
+   moment:{en:"A student with a hand injury was 'behind' until speech-to-text arrived. Same thinking, different keys. The work poured out.",
+           es:"Un estudiante con una lesión en la mano iba 'atrasado' hasta que llegó el dictado por voz. El mismo pensamiento, otras teclas. El trabajo fluyó."},
+   scenarios:[
+     { lvl:{en:"Preschool",es:"Preescolar"}, scene:{en:"A child knows the answer but can't write it yet.",es:"Un niño sabe la respuesta pero aún no puede escribirla."},
+       opts:[
+        {best:true, t:{en:"Let them show it by pointing, telling, or drawing.",es:"Que lo muestre señalando, diciéndolo o dibujando."}, fb:{en:"Yes. The knowing was there; you opened a way to express it. That's Interaction & Expression.",es:"Sí. El saber ya estaba; abriste una forma de expresarlo. Eso es Interacción y Expresión."}},
+        {best:false, t:{en:"Have them write it anyway.",es:"Hacer que lo escriba de todos modos."}, fb:{en:"That tests handwriting, not the idea. Open another way to show it.",es:"Eso evalúa la escritura, no la idea. Abre otra forma de mostrarlo."}},
+        {best:false, t:{en:"Skip the child and move on.",es:"Saltar al niño y seguir."}, fb:{en:"The idea goes unseen. A ramp lets it out.",es:"La idea queda invisible. Una rampa la deja salir."}}
+       ]},
+     { lvl:{en:"Elementary",es:"Primaria"}, scene:{en:"A student understands the topic but freezes on the written report.",es:"Un estudiante entiende el tema pero se bloquea con el reporte escrito."},
+       opts:[
+        {best:true, t:{en:"Offer a poster, a recorded talk, or a report, on the same rubric.",es:"Ofrecer un cartel, una charla grabada o un reporte, con la misma rúbrica."}, fb:{en:"Yes. Same goal, more paths to show it. That's Expression & Communication.",es:"Sí. El mismo objetivo, más caminos para mostrarlo. Eso es Expresión y comunicación."}},
+        {best:false, t:{en:"Require the written report only.",es:"Exigir solo el reporte escrito."}, fb:{en:"That keeps the barrier in place. Open the format.",es:"Eso mantiene la barrera. Abre el formato."}},
+        {best:false, t:{en:"Give a lower grade for the block.",es:"Bajar la calificación por el bloqueo."}, fb:{en:"That grades the barrier, not the learning.",es:"Eso califica la barrera, no el aprendizaje."}}
+       ]},
+     { lvl:{en:"Middle",es:"Secundaria"}, scene:{en:"Students rush the project and hand in a mess.",es:"Los estudiantes apuran el proyecto y entregan un desorden."},
+       opts:[
+        {best:true, t:{en:"Give a planner with checkpoints to organize the steps.",es:"Dar un planeador con puntos de control para organizar los pasos."}, fb:{en:"Yes. You scaffold the process. That's Strategy Development.",es:"Sí. Andamias el proceso. Eso es Desarrollo de estrategias."}},
+        {best:false, t:{en:"Take it back and make them restart.",es:"Devolverlo y hacer que reinicien."}, fb:{en:"That resets the chaos. A plan prevents it.",es:"Eso reinicia el caos. Un plan lo previene."}},
+        {best:false, t:{en:"Add more requirements.",es:"Agregar más requisitos."}, fb:{en:"More load, same disorganization. Support the strategy.",es:"Más carga, la misma desorganización. Apoya la estrategia."}}
+       ]},
+     { lvl:{en:"High school",es:"Bachillerato"}, scene:{en:"A capable student keeps missing deadlines on the long research task.",es:"Un estudiante capaz sigue perdiendo plazos en la investigación larga."},
+       opts:[
+        {best:true, t:{en:"Scaffold goal-setting and progress checks along the way.",es:"Andamiar metas y revisiones de avance en el camino."}, fb:{en:"Yes. You build the self-management the task needs. That's Strategy Development.",es:"Sí. Construyes la autogestión que la tarea exige. Eso es Desarrollo de estrategias."}},
+        {best:false, t:{en:"Deduct points for lateness.",es:"Descontar puntos por retraso."}, fb:{en:"That measures the gap. Scaffolding closes it.",es:"Eso mide la brecha. El andamiaje la cierra."}},
+        {best:false, t:{en:"Extend the deadline with no plan.",es:"Extender el plazo sin un plan."}, fb:{en:"More time without structure repeats the pattern.",es:"Más tiempo sin estructura repite el patrón."}}
+       ]}
+   ],
+   gl:[
+    { name:{en:"Interaction (G4)",es:"Interacción (P4)"}, row:{en:"Access",es:"Acceso"},
+      m:{en:"Vary how students respond, navigate, and move.",es:"Varía cómo responden, navegan y se mueven."},
+      reading:{en:"Students need to be able to act: to respond, navigate, and move in ways that work for them, with tools and assistive technology that open access.",
+               es:"Los estudiantes necesitan poder actuar: responder, navegar y moverse de formas que les funcionen, con herramientas y tecnología de apoyo que abren el acceso."},
+      story:{en:"A student with a hand injury was 'behind' until speech-to-text arrived. Same thinking, different keys. The work poured out.",
+             es:"Un estudiante con una lesión en la mano iba 'atrasado' hasta que llegó el dictado por voz. El mismo pensamiento, otras teclas. El trabajo fluyó."},
+      moves:[
+        {t:{en:"Let students respond by voice, typing, or movement.",es:"Permitir responder por voz, escritura o movimiento."}, fit:true, note:{en:"Vary methods of response (4.1).",es:"Variar los métodos de respuesta (4.1)."}},
+        {t:{en:"Offer speech-to-text and screen readers.",es:"Ofrecer dictado por voz y lectores de pantalla."}, fit:true, note:{en:"Assistive technology (4.2).",es:"Tecnología de apoyo (4.2)."}},
+        {t:{en:"Allow a student to stand or move while working.",es:"Permitir estar de pie o moverse al trabajar."}, fit:true, note:{en:"Honor movement (4.1).",es:"Honrar el movimiento (4.1)."}},
+        {t:{en:"Pre-teach vocabulary with images.",es:"Enseñar vocabulario con imágenes."}, fit:false, note:{en:"That's Language & Symbols, in Representation.",es:"Eso es Lenguaje y símbolos, en Representación."}},
+        {t:{en:"Run a reflection on feelings before the test.",es:"Hacer una reflexión sobre emociones antes del examen."}, fit:false, note:{en:"That's Emotional Capacity, in Engagement.",es:"Eso es Capacidad emocional, en Implicación."}}
+      ]},
+    { name:{en:"Expression & Communication (G5)",es:"Expresión y comunicación (P5)"}, row:{en:"Support",es:"Apoyo"},
+      m:{en:"Offer multiple media and tools to show learning.",es:"Ofrece múltiples medios y herramientas para mostrar el aprendizaje."},
+      reading:{en:"There's more than one way to show understanding. This guideline opens multiple media and tools, with scaffolds like sentence frames and graduated practice.",
+               es:"Hay más de una forma de mostrar la comprensión. Esta pauta abre múltiples medios y herramientas, con apoyos como estructuras de oración y práctica gradual."},
+      story:{en:"Asked to show the water cycle, one class produced an essay, a comic, and a two-minute video, all on the same rubric. Every one of them showed real understanding.",
+             es:"Al pedir mostrar el ciclo del agua, un grupo hizo un ensayo, un cómic y un video de dos minutos, todos con la misma rúbrica. Cada uno mostró comprensión real."},
+      moves:[
+        {t:{en:"Accept an essay, a video, or an infographic.",es:"Aceptar ensayo, video o infografía."}, fit:true, note:{en:"Multiple media (5.1).",es:"Múltiples medios (5.1)."}},
+        {t:{en:"Give sentence starters and templates.",es:"Dar estructuras de oración y plantillas."}, fit:true, note:{en:"Tools & scaffolds (5.2).",es:"Herramientas y apoyos (5.2)."}},
+        {t:{en:"Build fluency with graduated practice.",es:"Construir fluidez con práctica gradual."}, fit:true, note:{en:"Graduated support (5.3).",es:"Apoyo gradual (5.3)."}},
+        {t:{en:"Turn on captions for the video.",es:"Activar los subtítulos del video."}, fit:false, note:{en:"That's Perception, in Representation.",es:"Eso es Percepción, en Representación."}},
+        {t:{en:"Co-build the success criteria.",es:"Co-construir los criterios de éxito."}, fit:false, note:{en:"That's Engagement (8.1).",es:"Eso es Implicación (8.1)."}}
+      ]},
+    { name:{en:"Strategy Development (G6)",es:"Desarrollo de estrategias (P6)"}, row:{en:"Executive",es:"Ejecutivo"},
+      m:{en:"Support goal-setting, planning, and monitoring.",es:"Apoya fijar metas, planear y monitorear."},
+      reading:{en:"Big tasks need a plan. This guideline helps students set goals, plan for obstacles, organize their work, and monitor their own progress.",
+               es:"Las tareas grandes necesitan un plan. Esta pauta ayuda a fijar metas, anticipar obstáculos, organizar el trabajo y monitorear el propio avance."},
+      story:{en:"The project overwhelmed them until a one-page planner broke it into steps with checkpoints. Suddenly 'too big' became 'first, this.'",
+             es:"El proyecto los abrumaba hasta que un planeador de una página lo dividió en pasos con puntos de control. De pronto 'demasiado grande' se volvió 'primero, esto.'"},
+      moves:[
+        {t:{en:"Give a checklist and planner for a long project.",es:"Dar una lista de cotejo y un planeador para un proyecto largo."}, fit:true, note:{en:"Organize information (6.3).",es:"Organizar la información (6.3)."}},
+        {t:{en:"Have students set a goal and check progress.",es:"Que fijen una meta y revisen su avance."}, fit:true, note:{en:"Monitor progress (6.4).",es:"Monitorear el avance (6.4)."}},
+        {t:{en:"Plan for likely obstacles before starting.",es:"Anticipar obstáculos probables antes de empezar."}, fit:true, note:{en:"Anticipate challenges (6.2).",es:"Anticipar retos (6.2)."}},
+        {t:{en:"Offer the reading as audio.",es:"Ofrecer la lectura en audio."}, fit:false, note:{en:"That's Perception, in Representation.",es:"Eso es Percepción, en Representación."}},
+        {t:{en:"Ask a personal question first.",es:"Hacer una pregunta personal primero."}, fit:false, note:{en:"That's Engagement.",es:"Eso es Implicación."}}
+      ]}
+   ]}
+];
+
+let view={type:"home"}, explored=new Set(), gstep=0, sc=0, pick={};
+const ACC={ eng:{c:"#B67A1E",t:"#FBF3E4"}, rep:{c:"#1B5B94",t:"#E7EFF7"}, act:{c:"#1f7a4d",t:"#EAF3ED"} };
+const key=(pi,gi)=>pi+"-"+gi;
+function head(){ return '<a href="index.html" style="display:inline-block;font-weight:700;font-size:12px;letter-spacing:.05em;color:#1B5B94;text-decoration:none;margin-bottom:12px;">‹ '+(L=="es"?"Actividades":"Activities")+'</a>'+
+  '<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
+  '<div class="langtog"><button data-l="en" class="'+(L=="en"?"on":"")+'">EN</button><button data-l="es" class="'+(L=="es"?"on":"")+'">ES</button></div></div>'; }
+function bar(){ return '<div class="board"><div class="progress"><span style="width:'+(explored.size/3*100)+'%"></span></div><div class="count">'+explored.size+' / 3 '+T(UI.explored)+'</div></div>'; }
+function goTop(){ window.scrollTo({top:0,behavior:"smooth"}); }
+function bindLang(){ document.querySelectorAll(".langtog button").forEach(b=>b.onclick=()=>{ L=b.dataset.l; render(); }); }
+
+function render(){
+  const w=document.getElementById("wrap");
+  if(view.type==="home") w.innerHTML=head()+bar()+renderHome();
+  else w.innerHTML=head()+bar()+renderPrinciple(view.pi);
+  bindLang(); wireView();
+}
+function renderHome(){
+  let h='<h1>'+T(UI.title)+'</h1><p class="lede">'+T(UI.sub)+'</p>'+
+    '<div class="bridge"><span class="bt">'+T(UI.bridgeT)+'</span>'+T(UI.bridge)+'</div>'+
+    '<div class="goalbox"><div class="gt">'+T(UI.goalT)+'</div><div class="gv">'+T(UI.goal)+'</div></div>';
+  if(explored.size===3) h='<div class="done-banner"><b>'+T(UI.allDone)+'</b> '+T(UI.homeCta)+'</div>'+h;
+  DATA.forEach((p,pi)=>{ const A=ACC[p.id], done=explored.has(pi);
+    h+='<button class="pcard" style="--acc:'+A.c+';--accT:'+A.t+';" data-pi="'+pi+'"><div class="pn">'+T(p.name)+'</div><div class="pqt">'+T(p.qt)+'</div>'+
+       '<div class="pmeta"><span></span><div class="go">'+(done?T(UI.doneTag):T(UI.open))+'</div></div></button>';
+  });
+  return h;
+}
+function renderPrinciple(pi){
+  const p=DATA[pi], A=ACC[p.id], sv='--acc:'+A.c+';--accT:'+A.t+';';
+  let h='<div style="'+sv+'"><div class="topnav"><button class="navbtn home" data-home="1">'+T(UI.allP)+'</button>'+
+    (gstep===1?'<button class="navbtn" id="pback">‹ '+T(UI.readH)+'</button>':'')+'</div>'+
+    '<div class="accbar"></div><h1 style="margin-top:2px;color:'+A.c+';">'+T(p.name)+'</h1>'+
+    '<p class="lede" style="font-family:\'Playfair Display\';font-style:italic;">'+T(p.qt)+'</p>'+
+    '<div class="stepper"><i class="on"></i><i class="'+(gstep>=1?"on":"")+'"></i></div>';
+  if(gstep===0){
+    h+='<div class="card"><div class="section-h">'+T(UI.reading)+'</div><div class="reading">'+T(p.intro)+'</div>'+
+       '<div class="section-h">'+T(UI.moment)+'</div><div class="story">'+T(p.moment)+'</div>'+
+       '<div class="section-h">'+T(UI.threeG)+'</div><div class="reflist">'+
+       p.gl.map(g=>'<div class="rli"><b>'+T(g.name)+'</b> ('+T(g.row)+'): '+T(g.m)+'</div>').join("")+'</div>'+
+       '<div class="nav"><span></span><button class="btn acc" id="toTask">'+T(UI.tryP)+'</button></div></div>';
+  } else {
+    const s=p.scenarios[sc], PK=pi+"-"+sc, picked=pick[PK];
+    h+='<div class="card"><details class="ref"><summary>📖 '+T(UI.threeG)+'</summary><div class="refbody">'+
+       p.gl.map(g=>'<div style="margin:7px 0;"><b>'+T(g.name)+'</b>: '+T(g.m)+'</div>').join("")+'</div></details>'+
+       '<div class="scmeta"><span class="rowbadge">'+T(s.lvl)+'</span><span class="sccount">'+T(UI.scOf)+' '+(sc+1)+' '+T(UI.of4)+'</span></div>'+
+       '<div class="scene">'+T(s.scene)+'</div>'+
+       '<div class="ask">'+T(UI.askRamp)+'</div><div class="askhint">'+T(UI.scHint)+'</div><div class="opts" id="opts">';
+    s.opts.forEach((o,oi)=>{ const chosen=picked===oi; let cls="move";
+      if(picked!==undefined){ if(o.best) cls+=" fit-yes"; else if(chosen) cls+=" fit-no sel"; }
+      else if(chosen) cls+=" sel";
+      h+='<div class="'+cls+'" data-oi="'+oi+'"><span class="bx">'+((o.best&&picked!==undefined)?"✓":"")+'</span><span>'+T(o.t)+'</span></div>';
+    });
+    h+='</div>';
+    if(picked!==undefined) h+='<div class="summary">'+T(s.opts[picked].fb)+'</div>';
+    const last=sc===3;
+    h+='<div class="nav"><button class="btn ghost" id="scback">'+(sc===0?('‹ '+T(UI.readH)):('‹ '+T(UI.back)))+'</button>'+
+       (picked!==undefined?'<button class="btn acc" id="scnext">'+T(last?UI.finishP:UI.nextSc)+'</button>':'<span></span>')+'</div></div>';
+  }
+  return h+'</div>';
+}
+function wireView(){
+  document.querySelectorAll("[data-home]").forEach(b=>b.onclick=()=>{ view={type:"home"}; gstep=0; sc=0; render(); goTop(); });
+  document.querySelectorAll(".pcard").forEach(b=>b.onclick=()=>{ view={type:"principle",pi:+b.dataset.pi}; gstep=0; sc=0; render(); goTop(); });
+  if(view.type==="principle"){
+    const pi=view.pi;
+    const tt=document.getElementById("toTask"); if(tt) tt.onclick=()=>{ gstep=1; sc=0; render(); goTop(); };
+    const pb=document.getElementById("pback"); if(pb) pb.onclick=()=>{ gstep=0; render(); goTop(); };
+    if(gstep===1){
+      const PK=pi+"-"+sc;
+      document.querySelectorAll("#opts .move").forEach(el=>el.onclick=()=>{ pick[PK]=+el.dataset.oi; render(); });
+      const sb=document.getElementById("scback"); if(sb) sb.onclick=()=>{ if(sc===0){ gstep=0; } else { sc--; } render(); goTop(); };
+      const sn=document.getElementById("scnext"); if(sn) sn.onclick=()=>{ if(sc===3){ explored.add(pi); view={type:"home"}; gstep=0; sc=0; } else { sc++; } render(); goTop(); };
+    }
+  }
+}
+// Vary where the best option sits (spread evenly across 1st / 2nd / 3rd) so it isn't predictable.
+DATA.forEach((p,pi)=>p.scenarios.forEach((s,si)=>{ const k=(pi+si)%3; for(let r=0;r<k;r++) s.opts.unshift(s.opts.pop()); }));
+render();
+</script>
+</body>
+</html>

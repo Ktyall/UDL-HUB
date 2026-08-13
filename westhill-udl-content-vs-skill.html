@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Content or skill? · a guided walk-through</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&family=Inter:wght@400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{ --paper:#F3F6F9; --ink:#141c24; --blue:#1B5B94; --blue-d:#123f68; --navy:#0d1e3a; --sky:#2E9BE6;
+    --ok:#1f7a4d; --warn:#b4531a; --line:rgba(20,28,36,.15); }
+  *{ box-sizing:border-box; } html,body{ margin:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; line-height:1.45;
+    padding:20px 16px 64px; display:flex; justify-content:center; }
+  .wrap{ width:100%; max-width:600px; }
+  .toprow{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .kick{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); }
+  .langtog{ display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
+  .langtog button{ font-family:'Space Mono',monospace; font-weight:700; font-size:12px; border:none; background:none; padding:7px 12px; cursor:pointer; color:#8a929b; }
+  .langtog button.on{ background:var(--blue); color:#fff; }
+  h1{ font-family:'Poppins',sans-serif; font-weight:800; font-size:clamp(23px,6vw,32px); line-height:1.05; letter-spacing:-.02em; margin:.15em 0 .1em; }
+  .step{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--sky); }
+  .lede{ font-size:15px; color:#4a545e; margin:6px 0 0; }
+  .board{ position:sticky; top:6px; z-index:5; background:#fff; border:1.5px solid var(--line); border-radius:12px;
+    padding:9px 14px; margin:14px 0; display:flex; align-items:center; gap:12px; box-shadow:0 4px 14px rgba(20,40,70,.08); }
+  .progress{ flex:1; height:9px; border-radius:6px; background:#e5eaef; overflow:hidden; }
+  .progress>span{ display:block; height:100%; width:0; background:var(--blue); transition:width .3s; }
+  .count{ font-family:'Space Mono',monospace; font-weight:700; font-size:13px; color:var(--blue); white-space:nowrap; }
+
+  .card{ background:#fff; border:1.5px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 6px 18px rgba(20,40,70,.07); }
+  .meta{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+  .tag{ font-family:'Space Mono',monospace; font-weight:700; font-size:11px; letter-spacing:.05em; padding:4px 9px; border-radius:999px; }
+  .tag.grade{ background:#e7eff7; color:var(--blue-d); } .tag.src{ background:#eef1f4; color:#5a6570; }
+  .tag.type{ background:#e9f3ec; color:var(--ok); }
+  .label{ font-family:'Space Mono',monospace; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#8a929b; margin-bottom:5px; }
+  .std{ font-family:'Playfair Display',serif; font-size:21px; line-height:1.3; }
+  .assess{ font-size:17px; line-height:1.4; }
+  .v{ color:var(--blue); font-weight:700; border-bottom:2px solid rgba(27,91,148,.35); font-style:normal; }
+  .hint{ display:flex; gap:9px; align-items:flex-start; font-size:14.5px; color:#41525e; background:#f2f6fa; border-radius:11px; padding:11px 13px; margin:14px 0 4px; }
+  .hint .b{ font-size:16px; }
+  .qq{ font-family:'Poppins'; font-weight:700; font-size:16px; margin:14px 0 10px; }
+  .opts{ display:grid; gap:9px; }
+  .opt{ font-family:'Inter'; font-weight:600; font-size:16px; text-align:left; border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:13px 15px; cursor:pointer; transition:.12s; }
+  .opt:hover{ border-color:var(--sky); }
+  .opt.right{ border-color:var(--ok); background:rgba(31,122,77,.10); }
+  .opt.picked{ border-color:#b9c1c9; background:#f1f3f5; color:#5a6570; }
+  .fb{ margin-top:13px; font-size:15px; line-height:1.45; padding:13px 15px; border-radius:12px; background:#f2f5f8; border-left:4px solid var(--blue); }
+  .fb b{ font-family:'Poppins'; }
+  .verdict{ margin-top:9px; font-family:'Poppins'; font-weight:700; font-size:14.5px; }
+  .verdict.al{ color:var(--ok); } .verdict.mis{ color:var(--warn); }
+  .def{ border-left:4px solid var(--sky); padding:3px 0 3px 14px; margin:14px 0; }
+  .def .dh{ font-family:'Poppins'; font-weight:800; font-size:17px; } .def .dh.k{ color:var(--blue); } .def .dh.d{ color:var(--ok); }
+  .def .dm{ font-size:15px; color:#41525e; margin:3px 0 4px; }
+  .def .dv{ font-size:13.5px; color:#5a6570; } .def .dv b{ font-family:'Space Mono'; font-size:12px; color:var(--blue-d); }
+  .rule{ background:var(--navy); color:#eaf2fb; border-radius:13px; padding:15px 17px; margin-top:14px; font-size:15.5px; line-height:1.4; }
+  .rule b{ font-family:'Poppins'; color:#fff; }
+  .exline{ margin:12px 0; padding:12px 14px; border:1.5px solid var(--line); border-radius:12px; }
+  .exline .s{ font-family:'Playfair Display',serif; font-size:18px; } .exline .r{ font-size:14px; color:#41525e; margin-top:5px; }
+  .exline .r b.k{ color:var(--blue); font-family:'Poppins'; } .exline .r b.d{ color:var(--ok); font-family:'Poppins'; }
+
+  .nav{ margin-top:16px; display:flex; justify-content:space-between; gap:10px; }
+  .btn{ font-family:'Poppins'; font-weight:700; font-size:16px; border:none; border-radius:12px; background:var(--blue); color:#fff; padding:13px 22px; cursor:pointer; }
+  .btn[disabled]{ opacity:.4; cursor:not-allowed; }
+  .btn.ghost{ background:#eef1f4; color:var(--blue-d); } .btn.ghost[disabled]{ opacity:.35; }
+  .final .rp{ font-family:'Poppins'; font-weight:800; font-size:16px; color:var(--blue-d); margin:14px 0 4px; }
+  .final .ri{ font-size:15px; color:#41525e; padding:3px 0 3px 12px; border-left:3px solid var(--sky); margin:6px 0; }
+  .again{ margin-top:2px; font-size:13px; color:#6c7681; background:none; border:none; text-decoration:underline; cursor:pointer; align-self:center; }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+<script>
+let L="en"; const T=o=>o[L];
+const UI={
+  kick:{en:"UDL · Westhill · Content or skill?", es:"DUA · Westhill · ¿Contenido o habilidad?"},
+  title:{en:"Content or skill?", es:"¿Contenido o habilidad?"},
+  guide:{en:"A guided walk-through, not a test. Take your time.", es:"Un recorrido guiado, no un examen. Con calma."},
+  learn:{en:"Learn", es:"Aprende"}, check:{en:"Checkpoint", es:"Punto de control"},
+  got:{en:"Got it", es:"Entendido"}, next:{en:"Next", es:"Siguiente"}, back:{en:"Back", es:"Atrás"},
+  start:{en:"Let's try a few", es:"Probemos algunas"}, toP2:{en:"On to the second question", es:"A la segunda pregunta"},
+  finish:{en:"Finish", es:"Terminar"}, again:{en:"Start over", es:"Empezar de nuevo"},
+  q1:{en:"Is this standard content or a skill?", es:"¿Este estándar es contenido o habilidad?"},
+  q2:{en:"Does the assessment measure that?", es:"¿La evaluación mide eso?"},
+  oContent:{en:"Content (know)", es:"Contenido (saber)"}, oSkill:{en:"A skill (do)", es:"Una habilidad (hacer)"},
+  mContent:{en:"It measures recall (content)", es:"Mide memoria (contenido)"}, mSkill:{en:"It measures the skill", es:"Mide la habilidad"},
+  yes:{en:"Yes.", es:"Sí."}, look:{en:"Let's look:", es:"Veamos:"},
+  aligned:{en:"Aligned. The test matches the standard.", es:"Alineado. La prueba coincide con el estándar."},
+  mis:{en:"Misaligned. The test measures something else.", es:"Desalineado. La prueba mide otra cosa."},
+  stdLabel:{en:"Standard", es:"Estándar"}, assessLabel:{en:"The assessment", es:"La evaluación"}
+};
+function esc0(s){ return s; }
+
+// ---- teaching cards ----
+function teachIntro(){
+  return '<div class="step">'+T(UI.title)+'</div><h1>'+T(UI.title)+'</h1><p class="lede">'+T(UI.guide)+'</p>'+
+   '<div class="card"><p class="std" style="font-size:19px;">'+
+   T({en:"Every standard asks students to <span class=\"v\">know</span> something, or to <span class=\"v\">do</span> something. Telling those apart is the first move in every UDL redesign. We'll learn the difference, then try a few together.",
+      es:"Cada estándar pide a los estudiantes <span class=\"v\">saber</span> algo, o <span class=\"v\">hacer</span> algo. Distinguirlos es el primer paso de todo rediseño con DUA. Aprendemos la diferencia y luego probamos juntos."})+
+   '</p><div class="nav"><button class="btn ghost" disabled>'+T(UI.back)+'</button><button class="btn" id="nx">'+T(UI.got)+'</button></div></div>';
+}
+function teachDef(){
+  return '<div class="step">'+T(UI.learn)+'</div><div class="card"><div class="label">'+T({en:"Two kinds of standards",es:"Dos tipos de estándares"})+'</div>'+
+   '<div class="def"><div class="dh k">'+T({en:"Content: what they KNOW",es:"Contenido: lo que SABEN"})+'</div>'+
+   '<div class="dm">'+T({en:"Facts, vocabulary, names, dates, parts. You either know it or you don't.",es:"Hechos, vocabulario, nombres, fechas, partes. Se sabe o no se sabe."})+'</div>'+
+   '<div class="dv"><b>'+T({en:"Verbs:",es:"Verbos:"})+'</b> '+T({en:"know, name, identify, list, label, describe.",es:"conocer, nombrar, identificar, enlistar, etiquetar, describir."})+'</div></div>'+
+   '<div class="def" style="border-color:var(--ok);"><div class="dh d">'+T({en:"Skill: what they can DO",es:"Habilidad: lo que HACEN"})+'</div>'+
+   '<div class="dm">'+T({en:"A process they apply again and again, on any topic.",es:"Un proceso que aplican una y otra vez, en cualquier tema."})+'</div>'+
+   '<div class="dv"><b>'+T({en:"Verbs:",es:"Verbos:"})+'</b> '+T({en:"analyze, compare, explain, argue, solve, design, interpret.",es:"analizar, comparar, explicar, argumentar, resolver, diseñar, interpretar."})+'</div></div>'+
+   '<div class="rule">'+T({en:"<b>The trick:</b> underline the verb. Facts alone? Content. A process they reuse? Skill.",es:"<b>El truco:</b> subraya el verbo. ¿Solo hechos? Contenido. ¿Un proceso que se reutiliza? Habilidad."})+'</div>'+
+   '<div class="nav"><button class="btn ghost" id="bk">'+T(UI.back)+'</button><button class="btn" id="nx">'+T(UI.got)+'</button></div></div>';
+}
+function teachEx(){
+  return '<div class="step">'+T(UI.learn)+'</div><div class="card"><div class="label">'+T({en:"Two quick examples",es:"Dos ejemplos rápidos"})+'</div>'+
+   '<div class="exline"><div class="s"><span class="v">'+T({en:"Name",es:"Nombra"})+'</span> '+T({en:"the parts of a plant.",es:"las partes de la planta."})+'</div>'+
+   '<div class="r">'+T({en:"You know them or you don't. → ",es:"Se saben o no. → "})+'<b class="k">'+T({en:"Content",es:"Contenido"})+'</b></div></div>'+
+   '<div class="exline"><div class="s"><span class="v">'+T({en:"Compare",es:"Compara"})+'</span> '+T({en:"two ecosystems.",es:"dos ecosistemas."})+'</div>'+
+   '<div class="r">'+T({en:"A process you can apply to any pair. → ",es:"Un proceso para cualquier par. → "})+'<b class="d">'+T({en:"Skill",es:"Habilidad"})+'</b></div></div>'+
+   '<p class="lede" style="margin-top:12px;">'+T({en:"Your turn. Six standards, preschool to high school. Read the verb, take a guess, and we'll talk it through.",es:"Su turno. Seis estándares, de preescolar a bachillerato. Lean el verbo, arriésguense y lo comentamos."})+'</p>'+
+   '<div class="nav"><button class="btn ghost" id="bk">'+T(UI.back)+'</button><button class="btn" id="nx">'+T(UI.start)+'</button></div></div>';
+}
+function teachAlign(){
+  return '<div class="step">'+T(UI.learn)+'</div><div class="card"><div class="label">'+T({en:"Now the second question",es:"Ahora la segunda pregunta"})+'</div>'+
+   '<p class="std" style="font-size:19px;">'+T({en:"A standard can be crystal clear, and the test can <span class=\"v\">still</span> measure the wrong thing.",es:"Un estándar puede ser clarísimo y la prueba <span class=\"v\">aun así</span> medir lo equivocado."})+'</p>'+
+   '<p class="lede" style="margin-top:10px;">'+T({en:"Alignment asks: does the assessment measure what the standard is really after?",es:"La alineación pregunta: ¿la evaluación mide lo que el estándar busca de verdad?"})+'</p>'+
+   '<div class="exline" style="margin-top:14px;"><div class="s">'+T({en:"Standard (skill): ",es:"Estándar (habilidad): "})+'<span class="v">'+T({en:"Argue",es:"Argumenta"})+'</span> '+T({en:"a position.",es:"una postura."})+'</div>'+
+   '<div class="r">'+T({en:"Test: define the word “argument.” → measures recall, not arguing. → ",es:"Prueba: definir la palabra “argumento”. → mide memoria, no argumentar. → "})+'<b style="color:var(--warn);font-family:Poppins;">'+T({en:"Misaligned",es:"Desalineado"})+'</b></div></div>'+
+   '<div class="rule">'+T({en:"That gap between goal and test is exactly the barrier UDL removes.",es:"Esa brecha entre el objetivo y la prueba es justo la barrera que el DUA quita."})+'</div>'+
+   '<div class="nav"><button class="btn ghost" id="bk">'+T(UI.back)+'</button><button class="btn" id="nx">'+T(UI.got)+'</button></div></div>';
+}
+
+// ---- Part 1: content or skill ----
+const P1=[
+ { grade:{en:"Preschool",es:"Preescolar"}, src:"SEP NEM",
+   std:{en:"<span class='v'>Narrates</span> a story following the order of the ideas.", es:"<span class='v'>Narra</span> un cuento siguiendo el orden de las ideas."},
+   hint:{en:"Is “narrating in order” a fact to memorize, or something the child does?", es:"¿“Narrar en orden” es un dato que memorizar o algo que el niño hace?"},
+   correct:"skill", fb:{en:"Narrating in order is a process the child does with any story.", es:"Narrar en orden es un proceso que el niño hace con cualquier cuento."} },
+ { grade:{en:"Grade 2",es:"2º primaria"}, src:"SEP NEM",
+   std:{en:"<span class='v'>Identifies</span> the parts of a plant and their function.", es:"<span class='v'>Identifica</span> las partes de la planta y su función."},
+   hint:{en:"“Identify the parts”: could a student just memorize them?", es:"“Identificar las partes”: ¿se pueden simplemente memorizar?"},
+   correct:"content", fb:{en:"You either know the parts or you don't. That's content.", es:"Se saben las partes o no. Eso es contenido."} },
+ { grade:{en:"Grade 3",es:"3º primaria"}, src:"Common Core",
+   std:{en:"<span class='v'>Solves</span> multi-step word problems and <span class='v'>explains</span> each step.", es:"<span class='v'>Resuelve</span> problemas de varios pasos y <span class='v'>explica</span> cada paso."},
+   hint:{en:"Two action verbs: solve, explain. A fact, or a process?", es:"Dos verbos de acción: resolver, explicar. ¿Un dato o un proceso?"},
+   correct:"skill", fb:{en:"Solving and explaining is a process you apply to any problem.", es:"Resolver y explicar es un proceso que se aplica a cualquier problema."} },
+ { grade:{en:"Grade 5",es:"5º primaria"}, src:"SEP NEM",
+   std:{en:"<span class='v'>Names</span> the phases of the Moon in order.", es:"<span class='v'>Nombra</span> las fases de la Luna en orden."},
+   hint:{en:"The verb is “names.” Knowledge you hold, or a process?", es:"El verbo es “nombra.” ¿Conocimiento que se guarda, o un proceso?"},
+   correct:"content", fb:{en:"Naming the phases is knowledge to hold. That's content.", es:"Nombrar las fases es conocimiento que se guarda. Eso es contenido."} },
+ { grade:{en:"Grade 7",es:"1º secundaria"}, src:"SEP NEM",
+   std:{en:"<span class='v'>Argues</span> a position about a problem in the community.", es:"<span class='v'>Argumenta</span> una postura sobre un problema de su comunidad."},
+   hint:{en:"Could a student “argue” without applying a process?", es:"¿Podría un estudiante “argumentar” sin aplicar un proceso?"},
+   correct:"skill", fb:{en:"Arguing a position is a process for any topic. That's a skill.", es:"Argumentar una postura es un proceso para cualquier tema. Es una habilidad."} },
+ { grade:{en:"High school",es:"Bachillerato"}, src:"UNAM",
+   std:{en:"<span class='v'>Knows</span> the constitutional articles on human rights.", es:"<span class='v'>Conoce</span> los artículos constitucionales sobre derechos humanos."},
+   hint:{en:"The verb is “knows.” Facts, or a process?", es:"El verbo es “conoce.” ¿Hechos o un proceso?"},
+   correct:"content", fb:{en:"Knowing the articles is factual knowledge. That's content.", es:"Conocer los artículos es conocimiento factual. Eso es contenido."} }
+];
+
+// ---- Part 2: does the assessment measure it ----
+const P2=[
+ { grade:{en:"Grade 5",es:"5º primaria"}, src:"SEP NEM", type:{en:"Content standard",es:"Estándar de contenido"},
+   std:{en:"Names the phases of the Moon.", es:"Nombra las fases de la Luna."},
+   assess:{en:"Students order and name the phases on a diagram.", es:"Los estudiantes ordenan y nombran las fases en un diagrama."},
+   hint:{en:"The standard wants them to KNOW the phases. Does this check that?", es:"El estándar quiere que SEPAN las fases. ¿Esto lo comprueba?"},
+   measures:"content" },
+ { grade:{en:"Grade 9",es:"3º secundaria"}, src:"Common Core", type:{en:"Skill standard",es:"Estándar de habilidad"},
+   std:{en:"Cites evidence from sources to support an analysis.", es:"Cita evidencia de fuentes para apoyar un análisis."},
+   assess:{en:"A fill-in-the-blank test on the names and dates in the sources.", es:"Un examen de completar espacios sobre nombres y fechas de las fuentes."},
+   hint:{en:"The standard wants analysis with evidence. What does a names-and-dates test measure?", es:"El estándar quiere análisis con evidencia. ¿Qué mide una prueba de nombres y fechas?"},
+   measures:"content" },
+ { grade:{en:"Grade 3",es:"3º primaria"}, src:"Common Core", type:{en:"Skill standard",es:"Estándar de habilidad"},
+   std:{en:"Solves multi-step problems and explains each step.", es:"Resuelve problemas de varios pasos y explica cada paso."},
+   assess:{en:"Students solve a new problem; the rubric scores the steps and reasoning, not just the answer.", es:"Los estudiantes resuelven un problema nuevo; la rúbrica califica los pasos y el razonamiento, no solo la respuesta."},
+   hint:{en:"The standard wants the reasoning process. Does the rubric look at that?", es:"El estándar quiere el proceso de razonamiento. ¿La rúbrica lo mira?"},
+   measures:"skill" },
+ { grade:{en:"Grade 7",es:"1º secundaria"}, src:"SEP NEM", type:{en:"Skill standard",es:"Estándar de habilidad"},
+   std:{en:"Argues a position about a problem in the community.", es:"Argumenta una postura sobre un problema de su comunidad."},
+   assess:{en:"A quiz asks students to label the parts of an argument (claim, reason, evidence) on a diagram.", es:"Un examen pide etiquetar las partes de un argumento (afirmación, razón, evidencia) en un diagrama."},
+   hint:{en:"The standard wants them to actually argue. What does labeling parts on a diagram measure?", es:"El estándar quiere que de verdad argumenten. ¿Qué mide etiquetar partes en un diagrama?"},
+   measures:"content" },
+ { grade:{en:"Grade 2",es:"2º primaria"}, src:"SEP NEM", type:{en:"Content standard",es:"Estándar de contenido"},
+   std:{en:"Identifies the parts of a plant and their function.", es:"Identifica las partes de la planta y su función."},
+   assess:{en:"Students label the parts on a plant diagram.", es:"Los estudiantes etiquetan las partes en un diagrama de la planta."},
+   hint:{en:"The standard wants them to know the parts. Does labeling check that?", es:"El estándar quiere que sepan las partes. ¿Etiquetar lo comprueba?"},
+   measures:"content" },
+ { grade:{en:"High school",es:"Bachillerato"}, src:"UNAM", type:{en:"Content standard",es:"Estándar de contenido"},
+   std:{en:"Knows the constitutional articles on human rights.", es:"Conoce los artículos constitucionales sobre derechos humanos."},
+   assess:{en:"Students design and defend a community campaign for a human right.", es:"Los estudiantes diseñan y defienden una campaña comunitaria por un derecho humano."},
+   hint:{en:"The standard only asks them to KNOW the articles. What does this task really measure?", es:"El estándar solo pide CONOCER los artículos. ¿Qué mide de verdad esta tarea?"},
+   measures:"skill" }
+];
+
+const SEQ=[
+  {t:"tIntro"},{t:"tDef"},{t:"tEx"},
+  {t:"p1",qi:0},{t:"p1",qi:1},{t:"p1",qi:2},{t:"p1",qi:3},{t:"p1",qi:4},{t:"p1",qi:5},
+  {t:"tAlign"},
+  {t:"p2",qi:0},{t:"p2",qi:1},{t:"p2",qi:2},{t:"p2",qi:3},{t:"p2",qi:4},{t:"p2",qi:5},
+  {t:"final"}
+];
+const TOTAL=P1.length+P2.length;
+let step=0, a1={}, a2={};
+
+function head(){ return '<a href="index.html" style="display:inline-block;font-weight:700;font-size:12px;letter-spacing:.05em;color:#1B5B94;text-decoration:none;margin-bottom:12px;">‹ '+(L=="es"?"Actividades":"Activities")+'</a>'+
+  '<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
+  '<div class="langtog"><button data-l="en" class="'+(L=="en"?"on":"")+'">EN</button><button data-l="es" class="'+(L=="es"?"on":"")+'">ES</button></div></div>'; }
+function bar(){ const done=Object.keys(a1).length+Object.keys(a2).length;
+  return '<div class="board"><div class="progress"><span style="width:'+(step/(SEQ.length-1)*100)+'%"></span></div><div class="count">'+done+' / '+TOTAL+'</div></div>'; }
+function goTop(){ window.scrollTo({top:0,behavior:"smooth"}); }
+
+function render(){
+  const w=document.getElementById("wrap"); const S=SEQ[step];
+  if(S.t==="tIntro"){ w.innerHTML=head()+bar()+teachIntro(); wire(); return; }
+  if(S.t==="tDef"){ w.innerHTML=head()+bar()+teachDef(); wire(true); return; }
+  if(S.t==="tEx"){ w.innerHTML=head()+bar()+teachEx(); wire(true); return; }
+  if(S.t==="tAlign"){ w.innerHTML=head()+bar()+teachAlign(); wire(true); return; }
+  if(S.t==="final") return renderFinal();
+
+  const isP1=S.t==="p1", k=S.qi, d=(isP1?P1:P2)[k];
+  const store=isP1?a1:a2, chosen=store[k], done=chosen!==undefined;
+  const correct=isP1?d.correct:d.measures;
+  let html='<div class="step">'+T(UI.check)+' '+(isP1?(k+1):(P1.length+k+1))+' / '+TOTAL+'</div>';
+  html+='<div class="card"><div class="meta"><span class="tag grade">'+T(d.grade)+'</span><span class="tag src">'+d.src+'</span>'+(isP1?'':'<span class="tag type">'+T(d.type)+'</span>')+'</div>';
+  if(isP1){ html+='<div class="label">'+T(UI.stdLabel)+'</div><div class="std">'+esc0(T(d.std))+'</div>';
+  } else { html+='<div class="label">'+T(UI.stdLabel)+'</div><div class="std" style="font-size:17px;opacity:.72;margin-bottom:12px;">'+esc0(T(d.std))+'</div><div class="label">'+T(UI.assessLabel)+'</div><div class="assess">'+esc0(T(d.assess))+'</div>'; }
+  html+='<div class="hint"><span class="b">💡</span><span>'+T(d.hint)+'</span></div>';
+  html+='<div class="qq">'+T(isP1?UI.q1:UI.q2)+'</div><div class="opts" id="opts"></div><div id="fbwrap"></div>';
+  const isLast= step===SEQ.length-2;
+  const nextLabel = isP1 ? (k<P1.length-1?UI.next:UI.toP2) : (isLast?UI.finish:UI.next);
+  html+='<div class="nav"><button class="btn ghost" id="bk">'+T(UI.back)+'</button><button class="btn" id="nx"'+(done?'':' disabled')+'>'+T(nextLabel)+'</button></div></div>';
+  w.innerHTML=head()+bar()+html; bindLang();
+
+  const opts=document.getElementById("opts");
+  const choices = isP1? [["content",T(UI.oContent)],["skill",T(UI.oSkill)]] : [["content",T(UI.mContent)],["skill",T(UI.mSkill)]];
+  choices.forEach(([val,lab])=>{ const b=document.createElement("button"); b.className="opt"; b.textContent=lab;
+    if(done){ if(val===correct) b.classList.add("right"); else if(val===chosen) b.classList.add("picked"); }
+    b.onclick=()=>{ store[k]=val; render(); };
+    opts.appendChild(b);
+  });
+  if(done){
+    const right=chosen===correct;
+    let fb='<div class="fb"><b>'+T(right?UI.yes:UI.look)+'</b> '+T(d.fb || {en:"",es:""});
+    if(!isP1){ const aligned=d.measures===(d.type?(/content|contenido/i.test(T(d.type))?"content":"skill"):null);
+      // compute alignment from type label
+      const typeIsContent=/content|contenido/i.test(T(d.type)); const al = (typeIsContent && d.measures==="content")||(!typeIsContent && d.measures==="skill");
+      fb='<div class="fb"><b>'+T(right?UI.yes:UI.look)+'</b> '+p2explain(d)+'<div class="verdict '+(al?"al":"mis")+'">'+T(al?UI.aligned:UI.mis)+'</div>';
+    }
+    fb+='</div>'; document.getElementById("fbwrap").innerHTML=fb;
+  }
+  document.getElementById("bk").onclick=goBack;
+  document.getElementById("nx").onclick=()=>{ if(!done) return; step++; render(); goTop(); };
+}
+function p2explain(d){
+  // short explanation of what the test measures
+  const map={
+    "Grade 5":{en:"The task checks the same knowledge the standard names.",es:"La tarea comprueba el mismo conocimiento que nombra el estándar."},
+    "Grade 3":{en:"The rubric rewards the reasoning process, which is the skill.",es:"La rúbrica premia el proceso de razonamiento, que es la habilidad."},
+    "Grade 9":{en:"A names-and-dates test measures recall, not analysis with evidence.",es:"Una prueba de nombres y fechas mide memoria, no análisis con evidencia."},
+    "Grade 7":{en:"Labeling the parts of an argument is recall. The student never actually argues a position.",es:"Etiquetar las partes de un argumento es memoria. El estudiante nunca argumenta una postura."},
+    "Grade 2":{en:"Labeling the diagram checks the same knowledge the standard names.",es:"Etiquetar el diagrama comprueba el mismo conocimiento que nombra el estándar."},
+    "High school":{en:"Design-and-defend measures a whole skill the standard never asked for. A student who knows the articles could still fail.",es:"Diseñar y defender mide una habilidad que el estándar nunca pidió. Un estudiante que conoce los artículos podría reprobar."}
+  };
+  return T(map[d.grade.en]);
+}
+function renderFinal(){
+  const w=document.getElementById("wrap");
+  w.innerHTML=head()+bar()+'<div class="step">'+T(UI.title)+'</div><h1>'+T({en:"You've got the two questions",es:"Ya tienen las dos preguntas"})+'</h1>'+
+   '<div class="card final"><p class="lede">'+T({en:"These are the two questions behind every UDL redesign:",es:"Estas son las dos preguntas detrás de todo rediseño con DUA:"})+'</p>'+
+   '<div class="rp">'+T({en:"1 · Is the standard content or a skill?",es:"1 · ¿El estándar es contenido o habilidad?"})+'</div>'+
+   '<div class="ri">'+T({en:"Underline the verb. Facts to know → content. A process they reuse → skill.",es:"Subraya el verbo. Hechos que saber → contenido. Un proceso que reutilizan → habilidad."})+'</div>'+
+   '<div class="rp">'+T({en:"2 · Does the assessment measure that?",es:"2 · ¿La evaluación mide eso?"})+'</div>'+
+   '<div class="ri">'+T({en:"When the test measures something else, that gap is the barrier. Keep the goal, fix the path.",es:"Cuando la prueba mide otra cosa, esa brecha es la barrera. Conserva el objetivo, arregla el camino."})+'</div>'+
+   '<div class="rule" style="margin-top:16px;">'+T({en:"That's it. You're already doing UDL.",es:"Eso es todo. Ya están haciendo DUA."})+'</div>'+
+   '<div class="nav"><button class="btn ghost" id="bk">'+T(UI.back)+'</button><button class="again" id="again">'+T(UI.again)+'</button></div></div>';
+  bindLang(); document.getElementById("bk").onclick=goBack;
+  document.getElementById("again").onclick=()=>{ step=0; a1={}; a2={}; render(); goTop(); };
+}
+function goBack(){ if(step>0){ step--; render(); goTop(); } }
+function wire(hasBack){ bindLang(); const nx=document.getElementById("nx"); if(nx) nx.onclick=()=>{ step++; render(); goTop(); };
+  const bk=document.getElementById("bk"); if(bk) bk.onclick=goBack; }
+function bindLang(){ document.querySelectorAll(".langtog button").forEach(b=>b.onclick=()=>{ L=b.dataset.l; render(); }); }
+render();
+</script>
+</body>
+</html>

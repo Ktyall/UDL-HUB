@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skill or Content? · Explore · UDL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F6F9; --ink:#141c24; --card:#fff; --blue:#1B5B94; --blue-d:#123f68; --sky:#2E9BE6;
+    --ok:#1f7a4d; --gold:#b5751a; --line:rgba(20,28,36,.15);
+  }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif;
+    line-height:1.5; padding:22px 16px 60px; display:flex; justify-content:center; }
+  .wrap{ width:100%; max-width:660px; }
+  .kick{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--blue); }
+  h1{ font-family:'Poppins',sans-serif; font-weight:800; font-size:clamp(28px,7.5vw,42px); line-height:1.02;
+    letter-spacing:-.02em; margin:.12em 0 .3em; }
+  .lede{ font-size:15px; color:#4a545e; margin:0 0 4px; } .lede b{ color:var(--ink); }
+  .rule{ margin:16px 0 6px; padding:13px 16px; background:rgba(27,91,148,.06); border-left:4px solid var(--blue);
+    border-radius:0 10px 10px 0; font-size:14.5px; color:var(--blue-d); }
+  .rule b{ color:var(--ink); }
+
+  .board{ position:sticky; top:8px; z-index:5; background:#fff; border:1.5px solid var(--line); border-radius:14px;
+    padding:11px 14px; margin:16px 0 18px; box-shadow:0 4px 14px rgba(20,40,70,.08); }
+  .board .cnt{ font-family:'Space Mono',monospace; font-weight:700; font-size:14px; color:var(--blue); }
+  .progress{ height:8px; border-radius:6px; background:#e5eaef; overflow:hidden; margin-top:8px; }
+  .progress>span{ display:block; height:100%; width:0; background:var(--blue); transition:width .3s; }
+
+  .routes{ display:grid; grid-template-columns:1fr; gap:12px; }
+  .route{ text-align:left; background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:15px 16px; cursor:pointer;
+    display:flex; gap:14px; align-items:flex-start; transition:border-color .15s, transform .05s; }
+  .route:hover{ border-color:var(--sky); } .route:active{ transform:translateY(1px); }
+  .route .rn{ font-family:'Space Mono',monospace; font-weight:700; font-size:13px; color:#fff; background:var(--blue-d);
+    border-radius:8px; padding:4px 10px; flex:0 0 auto; }
+  .route.req .rn{ background:var(--gold); }
+  .route .rt{ font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:#8a929b; }
+  .route .rtitle{ font-family:'Poppins'; font-weight:700; font-size:18px; margin:2px 0 2px; }
+  .route .rblurb{ font-size:14px; color:#5a6570; }
+  .route .done{ margin-left:auto; color:var(--ok); font-weight:700; font-family:'Space Mono'; font-size:13px; display:none; }
+  .route.seen .done{ display:block; }
+
+  #detail{ display:none; }
+  .back{ font-family:'Inter'; font-size:14px; color:var(--blue); background:none; border:none; cursor:pointer; padding:0; margin-bottom:12px; }
+  .panel{ background:#fff; border:1.5px solid var(--line); border-radius:16px; padding:20px 22px; }
+  .panel .ptype{ font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); }
+  .panel h2{ font-family:'Poppins'; font-weight:800; font-size:24px; margin:4px 0 12px; }
+  .panel p{ font-size:16px; color:#2b333b; margin:0 0 12px; }
+  .panel ol,.panel ul{ font-size:16px; color:#2b333b; padding-left:22px; margin:0 0 12px; } .panel li{ margin:7px 0; }
+  .panel b{ color:var(--ink); }
+  .vwrap{ position:relative; padding-top:56.25%; border-radius:12px; overflow:hidden; background:#000; margin-bottom:12px; cursor:pointer; }
+  .vwrap iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+  .vposter{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:#fff; font-family:'Poppins'; font-weight:700; }
+  .vposter .play{ width:74px; height:74px; border-radius:50%; background:rgba(255,255,255,.15); border:3px solid #fff; display:flex; align-items:center; justify-content:center; }
+  .vposter .tri{ width:0; height:0; border-left:24px solid #fff; border-top:15px solid transparent; border-bottom:15px solid transparent; margin-left:6px; }
+
+  .tool label{ display:block; font-family:'Poppins'; font-weight:600; font-size:14px; margin:12px 0 6px; }
+  .tool input,.tool textarea{ width:100%; font-family:'Inter'; font-size:16px; padding:11px 13px; border:1.5px solid var(--line); border-radius:10px; }
+  .tool textarea{ min-height:64px; resize:vertical; }
+  .tool input:focus,.tool textarea:focus{ outline:none; border-color:var(--sky); box-shadow:0 0 0 3px rgba(46,155,230,.18); }
+  .picks{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px; }
+  .pick{ border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:12px; cursor:pointer; font-family:'Poppins'; font-weight:600; text-align:center; }
+  .pick:hover{ border-color:var(--sky); } .pick.sel{ border-color:var(--blue); background:rgba(27,91,148,.06); }
+  .verdict{ margin-top:14px; padding:14px 16px; border-radius:12px; font-size:15px; display:none; }
+  .verdict.show{ display:block; } .verdict.content{ background:rgba(31,122,77,.08); border:1.5px solid rgba(31,122,77,.35); }
+  .verdict.skill{ background:rgba(181,117,26,.09); border:1.5px solid rgba(181,117,26,.4); }
+
+  .complete{ margin-top:16px; border:2px solid var(--ok); border-radius:16px; padding:18px; text-align:center; background:rgba(31,122,77,.06); display:none; }
+  .complete.show{ display:block; }
+  .complete h3{ font-family:'Poppins'; font-weight:800; color:var(--ok); margin:.2em 0; font-size:18px; }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="index.html" style="display:inline-block;font-weight:700;font-size:12px;letter-spacing:.05em;color:#1B5B94;text-decoration:none;margin-bottom:12px;">‹ Activities</a>
+  <div class="kick">UDL · Westhill · Explore</div>
+  <h1>Skill or Content?</h1>
+  <p class="lede">The question that decides every redesign: before you open doors, know what a task actually measures.</p>
+  <p class="lede">Watch the video (required), then pick <b>two more of five</b> routes, at your own pace.</p>
+  <div class="rule"><b>Golden rule:</b> if it's <b>content</b>, the format is a door you can open. If it's a <b>skill</b>, that skill is the wall, and it stays. Same wall, more doors.</div>
+
+  <div class="board">
+    <div class="cnt" id="cnt">Routes explored: 0 of 3 · watch the video first</div>
+    <div class="progress"><span id="bar"></span></div>
+  </div>
+
+  <div id="routes" class="routes"></div>
+
+  <div class="complete" id="complete"><h3>🚪 You've got the lens.</h3><p style="margin:.2em 0 0;font-size:14px;color:#41525e;">Content is a door. Skill is the wall. Carry it into the redesign.</p></div>
+
+  <div id="detail"></div>
+</div>
+
+<script>
+/* ===== EDIT: swap in your own overview video (YouTube ID) ===== */
+const VIDEO_ID = "eYN-qrKIIYI";
+/* ============================================================= */
+
+const ROUTES = [
+  { req:true, type:"Route 1 · required · 3-min video", title:"What is UDL?", blurb:"A three-minute explainer. Start here.", kind:"video" },
+  { type:"Route 2 · the story · 5-min read", title:"Diego's zero", blurb:"A classroom story that shows the difference in action.", kind:"story" },
+  { type:"Route 3 · step by step", title:"Content vs. skill, step by step", blurb:"How to decide what's a wall and what's a door.", kind:"steps" },
+  { type:"Route 4 · the article", title:"The framework, with examples", blurb:"The full idea, examples by programme, and references.", kind:"article" },
+  { type:"Route 5 · the tool", title:"Test one of your own tasks", blurb:"Put in a task, walk out with its doors.", kind:"tool" }
+];
+
+const seen = new Array(ROUTES.length).fill(false);
+const routesEl=document.getElementById("routes"), detailEl=document.getElementById("detail");
+const cntEl=document.getElementById("cnt"), barEl=document.getElementById("bar"), completeEl=document.getElementById("complete");
+
+ROUTES.forEach((R,i)=>{
+  const b=document.createElement("button"); b.className="route"+(R.req?" req":""); b.id="route"+i;
+  b.innerHTML='<span class="rn">'+(i+1)+'</span><span><span class="rt">'+R.type+'</span>'+
+    '<div class="rtitle">'+R.title+'</div><div class="rblurb">'+R.blurb+'</div></span><span class="done">✓ seen</span>';
+  b.addEventListener("click",()=>open(i));
+  routesEl.appendChild(b);
+});
+
+function refresh(){
+  const n=seen.filter(Boolean).length;
+  const videoSeen=seen[0];
+  cntEl.textContent = "Routes explored: "+n+" of 3" + (videoSeen? "" : " · watch the video first");
+  barEl.style.width=Math.min(100,(n/3)*100)+"%";
+  ROUTES.forEach((R,i)=>document.getElementById("route"+i).classList.toggle("seen",seen[i]));
+  completeEl.classList.toggle("show", n>=3 && videoSeen);
+}
+
+function content(i){
+  const R=ROUTES[i];
+  if(R.kind==="video"){
+    return '<div class="vwrap" id="vwrap"><div class="vposter"><div style="text-align:center"><div class="play"><div class="tri"></div></div><div style="margin-top:10px;font-size:14px;">Tap to play</div></div></div></div>'+
+      '<p><b>As you watch, ask:</b> for each example they give, is the goal to <b>know</b> something, or to <b>do</b> something?</p>';
+  }
+  if(R.kind==="story"){
+    return '<p>It was Friday, and Marina had thirty-two essays in her lap. She taught fifth grade, and she was proud of this unit: two weeks on the water cycle, with videos, an experiment with a bag taped to the window, and a song she caught herself humming in the car. To close it, she asked for what she always asked for: a one-page essay explaining the whole cycle, its phases and its causes.</p>'+
+      '<p>She graded fast. Good, good, very good. Until she reached Diego\'s. Three crooked lines, two words broken at the end of a row, and in the corner a small drawing of a cloud with arrows. Nothing else. She wrote the number before she could think: a five out of a hundred. Almost a zero. She was about to turn the page when something stopped her.</p>'+
+      '<p>Because she knew Diego. She had him in front of her every day. And she knew he could stand at the board and explain the water cycle better than almost anyone in the room, arrows and all, with a joy that made the other kids lean in. He knew the content. What he could not do, not yet, was pour it onto a page in neat sentences under a silent clock.</p>'+
+      '<p>So what had the five measured? Not whether Diego understood the water cycle. It measured whether Diego could <b>write</b>. And writing was never the goal of the unit. The goal was the cycle. The essay was just the door she happened to choose, and it was the one door Diego could not walk through.</p>'+
+      '<p>The next Monday she did something small. She let Diego record a two-minute voice note explaining the cycle, then label his drawing. Same content, same standard, a different door. He scored where he actually was: high. Nothing about the water cycle got easier. The noise just got removed.</p>'+
+      '<p><b>That is the whole question.</b> Before you open any door, ask what the task really measures. If the answer is content, the format is a door, and you can open more of them. If the answer is a skill, that skill is the wall, and it stays. Same wall. More doors.</p>';
+  }
+  if(R.kind==="steps"){
+    return '<ol>'+
+      '<li><b>Name the goal in one line:</b> "By the end, students can ______."</li>'+
+      '<li><b>Ask: know, or do?</b> To know something is content (the water cycle, the causes of a war, the phases of the Moon). To do something is a skill (write an essay, speak French, read aloud).</li>'+
+      '<li><b>Look at the format you required.</b> Is that format the same as the skill in the goal? If the goal is content but the format is a skill (writing, speed, memorizing), the format is a <b>door</b>. If the goal is that skill, the format is the <b>wall</b>.</li>'+
+      '<li><b>Rewrite:</b> "Instead of only ______, also ______." Keep the wall, open a door.</li></ol>'+
+      '<p><b>Quick tests:</b> "explain in your own words" is usually content wearing a writing costume. "read aloud fluently" is a skill: the wall stays.</p>';
+  }
+  if(R.kind==="article"){
+    return '<p>Every task hides one question: <b>what is the wall, and what is just a door?</b> The wall is the thing you actually mean to measure. Doors are the formats around it. UDL keeps the wall and opens the doors.</p>'+
+      '<ul>'+
+      '<li><b>PYP:</b> "Explain the life cycle of a butterfly." Goal = content. Essay = a door. Also allow a labeled drawing, a model, or an oral.</li>'+
+      '<li><b>MYP:</b> "Analyze the causes of WWI." Goal = content + the analysis skill. Analysis is the wall; the essay is a door (allow a video-essay or an oral, same rubric).</li>'+
+      '<li><b>DP:</b> "Evaluate a source." Goal = the evaluation skill (the wall). Keep the reasoning; you can still open how it is expressed.</li></ul>'+
+      '<p><b>Watch for hidden walls</b> you never meant to build: timed handwriting, a single deadline, a definition memorized word for word.</p>'+
+      '<p style="font-size:13.5px;color:#5a6570;">References: CAST UDL 3.0 Guidelines; Almeqdad et al. (2023), systematic review; IB, "Meeting student learning diversity in the classroom."</p>';
+  }
+  if(R.kind==="tool"){
+    return '<div class="tool">'+
+      '<label>Your task, as written</label><textarea id="tTask" placeholder="e.g. Read the chapter and write a 500-word essay."></textarea>'+
+      '<label>In one line, the goal is for students to…</label><input type="text" id="tGoal" placeholder="e.g. …understand the causes of the war.">'+
+      '<label>Is that goal to KNOW something, or to DO a specific skill?</label>'+
+      '<div class="picks"><button class="pick" data-k="content">Know it<span style="display:block;font-weight:500;font-size:12px;color:#6c7681;">content</span></button>'+
+      '<button class="pick" data-k="skill">Do a skill<span style="display:block;font-weight:500;font-size:12px;color:#6c7681;">writing, speaking…</span></button></div>'+
+      '<div class="verdict" id="verdict"></div></div>';
+  }
+  return "";
+}
+
+function open(i){
+  const R=ROUTES[i];
+  routesEl.style.display="none"; document.querySelector(".rule").style.display="none";
+  detailEl.style.display="block";
+  detailEl.innerHTML='<button class="back" id="back">‹ Back to the routes</button>'+
+    '<div class="panel"><div class="ptype">'+R.type+'</div><h2>'+R.title+'</h2>'+content(i)+'</div>';
+  document.getElementById("back").addEventListener("click",()=>{ detailEl.style.display="none"; routesEl.style.display="grid"; document.querySelector(".rule").style.display="block"; window.scrollTo({top:0,behavior:"smooth"}); });
+  if(R.kind==="video"){
+    const vw=detailEl.querySelector("#vwrap");
+    vw.addEventListener("click",()=>{ vw.innerHTML='<iframe src="https://www.youtube.com/embed/'+VIDEO_ID+'?rel=0&autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>'; });
+  }
+  if(R.kind==="tool"){
+    const picks=[...detailEl.querySelectorAll(".pick")], v=detailEl.querySelector("#verdict");
+    picks.forEach(p=>p.addEventListener("click",()=>{
+      picks.forEach(x=>x.classList.remove("sel")); p.classList.add("sel");
+      if(p.dataset.k==="content"){ v.className="verdict content show"; v.innerHTML="<b>Content is the wall. The format is a door.</b> Open more of them: accept an oral, a diagram, an audio, a model, a video. Keep the same rubric. Then finish the sentence: <i>Instead of only writing, also ______.</i>"; }
+      else { v.className="verdict skill show"; v.innerHTML="<b>That skill is the wall. Keep it.</b> Don't swap the skill away. Open doors <i>around</i> it: a template, sentence frames, extra time, worked examples, a narrated draft first. Same wall, more support."; }
+    }));
+  }
+  if(!seen[i]){ seen[i]=true; refresh(); }
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+refresh();
+</script>
+</body>
+</html>

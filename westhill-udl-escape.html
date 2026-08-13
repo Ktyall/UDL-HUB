@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The UDL Escape · Group challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{ --paper:#F3F6F9; --ink:#141c24; --card:#fff; --blue:#1B5B94; --blue-d:#123f68; --sky:#2E9BE6;
+    --ok:#1f7a4d; --miss:#c23b2e; --gold:#b5751a; --line:rgba(20,28,36,.15); }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; line-height:1.45;
+    padding:20px 16px 60px; display:flex; justify-content:center; }
+  .wrap{ width:100%; max-width:640px; }
+  .toprow{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .kick{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); }
+  .langtog{ display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
+  .langtog button{ font-family:'Space Mono',monospace; font-weight:700; font-size:12px; border:none; background:none; padding:7px 12px; cursor:pointer; color:#8a929b; }
+  .langtog button.on{ background:var(--blue); color:#fff; }
+  h1{ font-family:'Poppins',sans-serif; font-weight:800; font-size:clamp(27px,7vw,40px); line-height:1.03; letter-spacing:-.02em; margin:.14em 0 .3em; }
+  .lede{ font-size:15px; color:#4a545e; margin:0 0 4px; } .lede b{ color:var(--ink); }
+
+  .board{ position:sticky; top:8px; z-index:5; background:#fff; border:1.5px solid var(--line); border-radius:14px;
+    padding:12px 14px; margin:16px 0; box-shadow:0 4px 14px rgba(20,40,70,.08); display:flex; align-items:center; gap:12px; }
+  .cnt{ font-family:'Space Mono',monospace; font-weight:700; font-size:15px; color:var(--blue); white-space:nowrap; }
+  .bank{ display:flex; gap:6px; margin-left:auto; }
+  .slot{ width:30px; height:34px; border-radius:6px; border:1.5px dashed var(--line); display:flex; align-items:center; justify-content:center;
+    font-family:'Space Mono',monospace; font-weight:700; font-size:18px; color:#b7bec6; }
+  .slot.filled{ border-style:solid; border-color:var(--blue); color:var(--blue); background:rgba(27,91,148,.06); }
+
+  .lock{ background:#fff; border:1.5px solid var(--line); border-left:5px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:12px; }
+  .lock .hd{ display:flex; align-items:center; gap:10px; }
+  .lock .n{ font-family:'Space Mono',monospace; font-weight:700; font-size:13px; color:#fff; background:var(--blue-d); border-radius:7px; padding:3px 9px; }
+  .lock .nm{ font-family:'Poppins'; font-weight:700; font-size:17px; }
+  .std{ font-size:13px; color:var(--blue-d); background:rgba(27,91,148,.07); border-radius:8px; padding:8px 11px; margin:10px 0; }
+  .std .lab{ font-family:'Space Mono',monospace; font-weight:700; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); }
+  .q{ font-size:16px; line-height:1.4; margin:8px 0 12px; color:#28313a; }
+  .row{ display:flex; gap:10px; }
+  .lock input{ flex:1; min-width:0; font-family:'Inter'; font-size:16px; padding:11px 13px; border:1.5px solid var(--line); border-radius:10px; }
+  .lock input:focus{ outline:none; border-color:var(--sky); box-shadow:0 0 0 3px rgba(46,155,230,.18); }
+  .try{ font-family:'Poppins'; font-weight:700; font-size:15px; border:none; border-radius:10px; background:var(--blue); color:#fff; padding:11px 18px; cursor:pointer; }
+  .try:active{ transform:translateY(1px); }
+  .fb{ min-height:16px; font-size:13.5px; margin-top:10px; line-height:1.4; }
+  .fb.bad{ color:var(--miss); font-family:'Space Mono',monospace; font-size:12.5px; }
+  .hintbtn{ background:none; border:none; color:#8a929b; font-size:12.5px; text-decoration:underline; cursor:pointer; padding:0; margin-top:8px; }
+  .hint{ display:none; margin-top:8px; font-size:13px; color:var(--blue-d); background:rgba(27,91,148,.06); border-left:3px solid var(--blue); border-radius:0 8px 8px 0; padding:8px 11px; }
+  .hint.show{ display:block; }
+  .lock.solved{ border-color:var(--ok); border-left-color:var(--ok); background:rgba(31,122,77,.05); }
+  .lock.solved .try{ background:var(--ok); pointer-events:none; }
+  .lock.solved input{ border-color:var(--ok); background:rgba(31,122,77,.05); color:var(--ok); font-weight:600; }
+  .lock.solved .fb{ color:var(--ok); } .lock.solved .piece{ font-family:'Space Mono',monospace; font-weight:700; color:var(--ok); }
+
+  .mission{ margin-top:8px; border:2px solid var(--line); border-radius:16px; padding:20px; background:#f7f9fb; opacity:.5; }
+  .mission.ready{ opacity:1; border-color:var(--gold); background:rgba(181,117,26,.06); }
+  .mission .mlab{ font-family:'Space Mono',monospace; font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); }
+  .mission h2{ font-family:'Poppins'; font-weight:800; font-size:21px; margin:6px 0 8px; }
+  .mission ol{ padding-left:20px; margin:0 0 14px; font-size:15.5px; } .mission li{ margin:6px 0; }
+  .up{ display:inline-block; width:100%; text-align:center; font-family:'Poppins'; font-weight:700; font-size:16px; text-decoration:none;
+    background:var(--gold); color:#fff; padding:14px; border-radius:12px; }
+  .confirm{ margin-top:12px; width:100%; font-family:'Poppins'; font-weight:700; font-size:15px; border:none; border-radius:12px; background:var(--blue-d); color:#fff; padding:13px; cursor:pointer; }
+
+  .win{ margin-top:8px; border:2.5px solid var(--ok); border-radius:18px; padding:28px 22px; text-align:center; background:rgba(31,122,77,.06); }
+  .win .st{ font-size:40px; } .win h2{ font-family:'Poppins'; font-weight:800; font-size:24px; color:var(--ok); margin:.2em 0 .1em; }
+  .win p{ font-size:15px; color:#41525e; margin:.3em 0 .9em; line-height:1.45; }
+  .code{ display:inline-block; font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(24px,7vw,34px); letter-spacing:.14em; color:#fff; background:var(--ok); padding:13px 24px; border-radius:12px; }
+  .again{ margin-top:14px; font-family:'Inter'; font-size:13px; color:#6c7681; background:none; border:none; text-decoration:underline; cursor:pointer; }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap"></div>
+
+<script>
+/* ===== EDIT: where groups upload their recording (Google Form file-upload or a Drive folder set to "anyone can add") ===== */
+const UPLOAD_URL = "https://REPLACE-ME.example.com/your-upload-folder";
+/* ================================================================================================================= */
+
+let L = "en";
+const T = o => o[L];
+function norm(s){ return (s||"").toLowerCase().trim().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," "); }
+
+const UI = {
+  kick:{en:"UDL · Westhill · Group escape", es:"DUA · Westhill · Escape en equipo"},
+  title:{en:"The UDL Escape", es:"El Escape DUA"},
+  intro1:{en:"In <b>threes</b> (with the two people beside you), open ten design locks. Each one gives a <b>letter</b>. Collect all ten to open the vault.",
+          es:"En <b>tríos</b> (con las dos personas a su lado), abran diez candados de diseño. Cada uno da una <b>letra</b>. Junten los diez para abrir la bóveda."},
+  intro2:{en:"One phone is enough. Talk it out, then type the answer.", es:"Basta un teléfono. Lo discuten y escriben la respuesta."},
+  count:{en:"of 10 locks", es:"de 10 candados"},
+  standard:{en:"Standard", es:"Estándar"},
+  answer:{en:"Your answer", es:"Su respuesta"},
+  open:{en:"Open", es:"Abrir"},
+  opened:{en:"Opened ✓", es:"Abierto ✓"},
+  needans:{en:"Type your answer first.", es:"Escriban primero su respuesta."},
+  wrong:{en:"That lock won't budge. Rethink, then try again.", es:"Ese candado no cede. Repiensen e inténtenlo otra vez."},
+  needhint:{en:"Need a hint?", es:"¿Una pista?"},
+  hidehint:{en:"Hide hint", es:"Ocultar pista"},
+  piece:{en:"Piece", es:"Pieza"},
+  mlab:{en:"Final mission · unlocked", es:"Misión final · desbloqueada"},
+  mlablock:{en:"Final mission · locked", es:"Misión final · bloqueada"},
+  mtitle:{en:"Record your group's answer", es:"Graben la respuesta de su grupo"},
+  mintro:{en:"Three of you speak (one per question); one records and uploads. About 90 seconds total.",
+          es:"Tres hablan (uno por pregunta); uno graba y sube. Unos 90 segundos en total."},
+  m1:{en:"<b>Speaker 1:</b> Explain the difference between a content standard and a skill standard, and what it means for a test to be aligned with the goal.",
+      es:"<b>Voz 1:</b> Expliquen la diferencia entre un estándar de contenido y uno de habilidad, y qué significa que una prueba esté alineada con el objetivo."},
+  m2:{en:"<b>Speaker 2:</b> Explain what each UDL principle means: Engagement, Representation, and Action &amp; Expression.",
+      es:"<b>Voz 2:</b> Expliquen qué significa cada principio del DUA: Implicación, Representación y Acción y Expresión."},
+  m3:{en:"<b>Speaker 3:</b> Standard: \"Students can explain the three branches of government.\" Is it content or skill? Name one barrier you would remove.",
+      es:"<b>Voz 3:</b> Estándar: \"Los estudiantes pueden explicar los tres poderes del gobierno.\" ¿Es contenido o habilidad? Nombren una barrera que quitarían."},
+  uploadbtn:{en:"Open the upload folder →", es:"Abrir la carpeta para subir →"},
+  confirmbtn:{en:"We uploaded our recording", es:"Ya subimos nuestra grabación"},
+  winh:{en:"You're out!", es:"¡Salieron!"},
+  winp:{en:"Same goal, more paths. Show this to the facilitator for your group's point.", es:"Mismo objetivo, más caminos. Muestren esto al facilitador para su punto."},
+  winnote:{en:"You just did UDL: kept the goal, and opened another path.", es:"Acaban de hacer DUA: mantuvieron el objetivo y abrieron otro camino."},
+  reset:{en:"Reset the locks", es:"Reiniciar los candados"}
+};
+
+const LOCKS = [
+  { letter:"B", nm:{en:"Lock 1",es:"Candado 1"},
+    std:{en:"Students can read aloud with fluency.",es:"Los estudiantes pueden leer en voz alta con fluidez."},
+    q:{en:"Is the goal <b>content</b> (knowing something) or a <b>skill</b> (doing something)? One word.",es:"¿El objetivo es <b>contenido</b> (saber algo) o <b>habilidad</b> (saber hacer algo)? Una palabra."},
+    a:["skill","habilidad"],
+    fb:{en:"Skill. Reading aloud fluently is the goal itself. Keep it, and scaffold the way there.",es:"Habilidad. Leer con fluidez es el objetivo mismo. Manténganlo y anden el camino."},
+    hint:{en:"Knowing something, or being able to do it?",es:"¿Saber algo, o poder hacerlo?"} },
+  { letter:"U", nm:{en:"Lock 2",es:"Candado 2"},
+    std:{en:"Students can explain the water cycle in their own words.",es:"Los estudiantes pueden explicar el ciclo del agua con sus palabras."},
+    q:{en:"Content or skill? One word.",es:"¿Contenido o habilidad? Una palabra."},
+    a:["content","contenido"],
+    fb:{en:"Content. The goal is to know the cycle. Explaining it is just a path, so open others.",es:"Contenido. El objetivo es conocer el ciclo. Explicarlo es solo un camino; abran otros."},
+    hint:{en:"Is the target the cycle, or the act of explaining?",es:"¿El blanco es el ciclo, o el acto de explicar?"} },
+  { letter:"I", nm:{en:"Lock 3",es:"Candado 3"},
+    std:{en:"Students can analyze the causes of a conflict.",es:"Los estudiantes pueden analizar las causas de un conflicto."},
+    q:{en:"A student understands it, but the only path to hand it in was a written essay, and they freeze writing. Which ramp was missing: <b>Engagement</b>, <b>Representation</b>, or <b>Action &amp; Expression</b>?",es:"Un estudiante lo entiende, pero el único camino para entregar era un ensayo escrito, y se traba al escribir. ¿Qué rampa faltó: <b>Implicación</b>, <b>Representación</b> o <b>Acción y Expresión</b>?"},
+    a:["expression","expresion","expresar","action","accion","action & expression","accion y expresion"],
+    fb:{en:"Expression. They knew it; they needed another way to show it.",es:"Expresión. Lo sabían; necesitaban otra forma de mostrarlo."},
+    hint:{en:"They knew it. The problem was the one way to show it.",es:"Lo sabían. El problema fue la única forma de mostrarlo."} },
+  { letter:"L", nm:{en:"Lock 4",es:"Candado 4"},
+    std:{en:"Students know the phases of the Moon.",es:"Los estudiantes conocen las fases de la Luna."},
+    q:{en:"Which option keeps the goal and adds a path? Type a, b, or c. :: a) require the exact textbook definition from memory. b) let them show it with a model or an audio. c) drop the phases.",es:"¿Qué opción mantiene el objetivo y agrega un camino? a, b o c. :: a) exigir la definición idéntica del libro, de memoria. b) permitir mostrarlo con maqueta o audio. c) quitar las fases."},
+    a:["b"],
+    fb:{en:"b. A model or an audio are valid paths to the same content. (a) narrows it; (c) removes it.",es:"b. Una maqueta o un audio son caminos válidos al mismo contenido. (a) lo estrecha; (c) lo quita."},
+    hint:{en:"Two are routes to the same knowing; one narrows it; one deletes the goal.",es:"Dos son rutas al mismo saber; una la estrecha; una borra el objetivo."} },
+  { letter:"D", nm:{en:"Lock 5",es:"Candado 5"},
+    std:{en:"Students can write an argumentative essay.",es:"Los estudiantes pueden escribir un ensayo argumentativo."},
+    q:{en:"Someone says: accept a video instead of the essay. Does that keep the goal or remove it? Type keep or remove.",es:"Alguien dice: acepten un video en vez del ensayo. ¿Eso mantiene el objetivo o lo quita? Escriban mantener o quitar."},
+    a:["remove","removes","quitar","quita"],
+    fb:{en:"Remove. Writing IS the goal here, so a video deletes the very skill you meant to teach.",es:"Quitar. Escribir ES el objetivo; un video borra justo la habilidad que querían enseñar."},
+    hint:{en:"If the goal is to write, does a video still measure writing?",es:"Si el objetivo es escribir, ¿un video sigue midiendo escribir?"} },
+  { letter:"R", nm:{en:"Lock 6",es:"Candado 6"},
+    std:{en:"Students can solve linear equations.",es:"Los estudiantes pueden resolver ecuaciones lineales."},
+    q:{en:"The test is timed and handwritten. Besides math, what skill are you grading by accident? Type a, b, or c. :: a) creativity. b) speed of writing by hand. c) neatness.",es:"El examen es cronometrado y a mano. Además de matemáticas, ¿qué habilidad califican sin querer? a, b o c. :: a) creatividad. b) velocidad para escribir a mano. c) pulcritud."},
+    a:["b"],
+    fb:{en:"b. The clock plus handwriting smuggle in a skill you never meant to grade.",es:"b. El reloj y la letra a mano meten una habilidad que no querían calificar."},
+    hint:{en:"What do the clock and handwriting add?",es:"¿Qué añaden el reloj y la escritura a mano?"} },
+  { letter:"A", nm:{en:"Lock 7",es:"Candado 7"},
+    std:{en:"Students can explain their reasoning out loud.",es:"Los estudiantes pueden explicar su razonamiento en voz alta."},
+    q:{en:"The test only accepts a written paragraph. Is the assessment <b>aligned</b> or <b>misaligned</b> with the standard? One word.",es:"La evaluación solo acepta un párrafo escrito. ¿Está <b>alineada</b> o <b>desalineada</b> con el estándar? Una palabra."},
+    a:["misaligned","desalineado","desalineada"],
+    fb:{en:"Misaligned. The standard says out loud; forcing writing measures a different skill.",es:"Desalineada. El estándar dice en voz alta; obligar a escribir mide otra habilidad."},
+    hint:{en:"Does a written paragraph measure explaining out loud?",es:"¿Un párrafo escrito mide explicar en voz alta?"} },
+  { letter:"M", nm:{en:"Lock 8",es:"Candado 8"},
+    std:{en:"Students can follow a lab procedure.",es:"Los estudiantes pueden seguir un procedimiento de laboratorio."},
+    q:{en:"The instructions were given once, spoken, and fast. Several couldn't start. Which ramp was missing: <b>Engagement</b>, <b>Representation</b>, or <b>Action &amp; Expression</b>?",es:"Las indicaciones se dieron una vez, habladas y rápidas. Varios no pudieron empezar. ¿Qué rampa faltó: <b>Implicación</b>, <b>Representación</b> o <b>Acción y Expresión</b>?"},
+    a:["representation","representacion"],
+    fb:{en:"Representation. It arrived on one channel, with no visual and no repeat.",es:"Representación. Llegó por un solo canal, sin apoyo visual ni repetición."},
+    hint:{en:"How the information reached them, not how they showed it.",es:"Cómo les llegó la información, no cómo la mostraron."} },
+  { letter:"P", nm:{en:"Lock 9",es:"Candado 9"},
+    std:{en:"Students can classify triangles.",es:"Los estudiantes pueden clasificar triángulos."},
+    q:{en:"Which is a barrier you can remove without touching the goal? Type a, b, or c. :: a) knowing the triangle types. b) a worksheet with tiny print and no example. c) classifying triangles.",es:"¿Cuál es una barrera que pueden quitar sin tocar el objetivo? a, b o c. :: a) conocer los tipos de triángulo. b) una hoja con letra diminuta y sin ejemplo. c) clasificar triángulos."},
+    a:["b"],
+    fb:{en:"b. Tiny print with no model is an access barrier. Remove it; the goal stays.",es:"b. Letra diminuta sin ejemplo es una barrera de acceso. Quítenla; el objetivo queda."},
+    hint:{en:"One option is the goal itself; one is just how it was presented.",es:"Una opción es el objetivo mismo; otra es solo cómo se presentó."} },
+  { letter:"S", nm:{en:"Lock 10",es:"Candado 10"},
+    std:{en:"The rule of the day.",es:"La regla del día."},
+    q:{en:"If a standard is content, the format is always a ______ you can open. One word.",es:"Si un estándar es de contenido, el formato siempre es un ______ que pueden abrir. Una palabra."},
+    a:["path","camino"],
+    fb:{en:"Path. If it's content, the format is just a path. Open more of them.",es:"Camino. Si es contenido, el formato es solo un camino. Abran más."},
+    hint:{en:"The goal doesn't move, but you can add more of these.",es:"El objetivo no se mueve, pero pueden agregar más de estos."} }
+];
+
+let solved=new Array(LOCKS.length).fill(false), uploaded=false, won=false;
+
+function render(){
+  const w=document.getElementById("wrap");
+  if(won){ w.innerHTML=head()+
+    '<div class="win"><div class="st">🔓</div><h2>'+T(UI.winh)+'</h2><p>'+T(UI.winp)+'</p>'+
+    '<div class="code">BUILD RAMPS</div><p style="margin-top:16px;">'+T(UI.winnote)+'</p>'+
+    '<button class="again" id="again">'+T(UI.reset)+'</button></div>';
+    document.getElementById("again").onclick=()=>{ solved=solved.map(()=>false); uploaded=false; won=false; render(); };
+    bindTop(); return;
+  }
+  let html=head()+
+    '<p class="lede">'+T(UI.intro1)+'</p><p class="lede">'+T(UI.intro2)+'</p>'+
+    '<div class="board"><span class="cnt"><span id="cnt">'+solved.filter(Boolean).length+'</span> '+T(UI.count)+'</span><div class="bank" id="bank"></div></div>'+
+    '<div id="locks"></div>'+mission();
+  w.innerHTML=html;
+  bindTop();
+  // bank
+  const bank=document.getElementById("bank");
+  LOCKS.forEach((L2,i)=>{ const s=document.createElement("div"); s.className="slot"+(solved[i]?" filled":""); s.textContent=solved[i]?L2.letter:"·"; bank.appendChild(s); });
+  // locks
+  const locksEl=document.getElementById("locks");
+  LOCKS.forEach((Lk,i)=>{
+    const el=document.createElement("div"); el.className="lock"+(solved[i]?" solved":"");
+    const parts=T(Lk.q).split(" :: "); const qmain=parts[0]; const opts=parts[1]?('<div class="q" style="color:#3a4653;">'+parts[1].split(/(?=[a-c]\))/).map(o=>o.trim()).filter(Boolean).join("<br>")+'</div>'):"";
+    el.innerHTML='<div class="hd"><span class="n">'+(i+1)+'</span><span class="nm">'+T(Lk.nm)+'</span></div>'+
+      '<div class="std"><span class="lab">'+T(UI.standard)+'</span> '+T(Lk.std)+'</div>'+
+      '<div class="q">'+qmain+'</div>'+opts+
+      '<div class="row"><input type="text" autocomplete="off" placeholder="'+T(UI.answer)+'"'+(solved[i]?' value="✓" readonly':'')+'><button class="try">'+(solved[i]?T(UI.opened):T(UI.open))+'</button></div>'+
+      '<button class="hintbtn">'+T(UI.needhint)+'</button><div class="hint">'+T(Lk.hint)+'</div>'+
+      '<div class="fb">'+(solved[i]?('<span class="piece">'+T(UI.piece)+': '+Lk.letter+'</span> · '+T(Lk.fb)):'')+'</div>';
+    locksEl.appendChild(el);
+    const input=el.querySelector("input"), btn=el.querySelector(".try"), fb=el.querySelector(".fb");
+    const hb=el.querySelector(".hintbtn"), hint=el.querySelector(".hint");
+    hb.onclick=()=>{ hint.classList.toggle("show"); hb.textContent=hint.classList.contains("show")?T(UI.hidehint):T(UI.needhint); };
+    btn.onclick=()=>{
+      if(solved[i]) return;
+      const v=norm(input.value);
+      if(!v){ fb.className="fb bad"; fb.textContent=T(UI.needans); return; }
+      const ok=Lk.a.some(ans=> v===norm(ans) || v.split(" ").includes(norm(ans)));
+      if(ok){ solved[i]=true; render(); } else { fb.className="fb bad"; fb.textContent=T(UI.wrong); input.select(); }
+    };
+    input.onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); btn.click(); } };
+  });
+  // mission
+  if(solved.every(Boolean)){
+    const up=document.getElementById("upbtn"); if(up) up.onclick=()=>{ uploaded=true; };
+    const cf=document.getElementById("confirmbtn"); if(cf) cf.onclick=()=>{ won=true; render(); window.scrollTo({top:0,behavior:"smooth"}); };
+  }
+}
+function head(){
+  return '<a href="index.html" style="display:inline-block;font-weight:700;font-size:12px;letter-spacing:.05em;color:#1B5B94;text-decoration:none;margin-bottom:12px;">‹ '+(L=="es"?"Actividades":"Activities")+'</a>'+
+    '<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
+    '<div class="langtog"><button data-l="en" class="'+(L==="en"?"on":"")+'">EN</button><button data-l="es" class="'+(L==="es"?"on":"")+'">ES</button></div></div>'+
+    '<h1>'+T(UI.title)+'</h1>';
+}
+function mission(){
+  const ready=solved.every(Boolean);
+  return '<div class="mission'+(ready?" ready":"")+'"><div class="mlab">'+(ready?T(UI.mlab):T(UI.mlablock))+'</div>'+
+    '<h2>'+T(UI.mtitle)+'</h2><p style="font-size:15px;color:#41525e;margin:0 0 8px;">'+T(UI.mintro)+'</p>'+
+    '<ol><li>'+T(UI.m1)+'</li><li>'+T(UI.m2)+'</li><li>'+T(UI.m3)+'</li></ol>'+
+    (ready? '<a class="up" id="upbtn" href="'+UPLOAD_URL+'" target="_blank" rel="noopener">'+T(UI.uploadbtn)+'</a>'+
+            '<button class="confirm" id="confirmbtn">'+T(UI.confirmbtn)+'</button>' : '')+
+    '</div>';
+}
+function bindTop(){ document.querySelectorAll(".langtog button").forEach(b=>b.onclick=()=>{ L=b.dataset.l; render(); }); }
+render();
+</script>
+</body>
+</html>
