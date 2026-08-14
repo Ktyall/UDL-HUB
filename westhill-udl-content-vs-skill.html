@@ -15,8 +15,8 @@
     padding:20px 16px 64px; display:flex; justify-content:center; }
   .wrap{ width:100%; max-width:600px; }
   .toprow{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  .kick{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); }
-  .langtog{ display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
+  .kick{ min-width:0; font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--blue); }
+  .langtog{ flex:0 0 auto; display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
   .langtog button{ font-family:'Space Mono',monospace; font-weight:700; font-size:12px; border:none; background:none; padding:7px 12px; cursor:pointer; color:#8a929b; }
   .langtog button.on{ background:var(--blue); color:#fff; }
   h1{ font-family:'Poppins',sans-serif; font-weight:800; font-size:clamp(23px,6vw,32px); line-height:1.05; letter-spacing:-.02em; margin:.15em 0 .1em; }
@@ -62,10 +62,12 @@
   .nav{ margin-top:16px; display:flex; justify-content:space-between; gap:10px; }
   .btn{ font-family:'Poppins'; font-weight:700; font-size:16px; border:none; border-radius:12px; background:var(--blue); color:#fff; padding:13px 22px; cursor:pointer; }
   .btn[disabled]{ opacity:.4; cursor:not-allowed; }
-  .btn.ghost{ background:#eef1f4; color:var(--blue-d); } .btn.ghost[disabled]{ opacity:.35; }
+  .btn.ghost{ background:#fff; color:var(--blue-d); border:2px solid var(--blue); box-shadow:0 2px 6px rgba(18,63,104,.10); } .btn.ghost[disabled]{ opacity:.35; }
+  .btn.ghost:not([disabled]):hover{ background:#eaf3fa; }
   .final .rp{ font-family:'Poppins'; font-weight:800; font-size:16px; color:var(--blue-d); margin:14px 0 4px; }
   .final .ri{ font-size:15px; color:#41525e; padding:3px 0 3px 12px; border-left:3px solid var(--sky); margin:6px 0; }
   .again{ margin-top:2px; font-size:13px; color:#6c7681; background:none; border:none; text-decoration:underline; cursor:pointer; align-self:center; }
+  @media (max-width:430px){ body{ padding:14px 10px 50px; } .toprow{ align-items:flex-start; } .kick{ font-size:10px; line-height:1.35; letter-spacing:.12em; padding-top:5px; } .langtog button{ min-width:42px; padding:8px 10px; } .nav .btn{ min-height:46px; } }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
 </style>
 </head>
@@ -202,8 +204,7 @@ const SEQ=[
 const TOTAL=P1.length+P2.length;
 let step=0, a1={}, a2={};
 
-function head(){ return '<a href="index.html" style="display:inline-block;font-weight:700;font-size:12px;letter-spacing:.05em;color:#1B5B94;text-decoration:none;margin-bottom:12px;">‹ '+(L=="es"?"Actividades":"Activities")+'</a>'+
-  '<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
+function head(){ return '<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
   '<div class="langtog"><button data-l="en" class="'+(L=="en"?"on":"")+'">EN</button><button data-l="es" class="'+(L=="es"?"on":"")+'">ES</button></div></div>'; }
 function bar(){ const done=Object.keys(a1).length+Object.keys(a2).length;
   return '<div class="board"><div class="progress"><span style="width:'+(step/(SEQ.length-1)*100)+'%"></span></div><div class="count">'+done+' / '+TOTAL+'</div></div>'; }

@@ -16,8 +16,8 @@
     padding:20px 16px 60px; display:flex; justify-content:center; }
   .wrap{ width:100%; max-width:640px; }
   .toprow{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  .kick{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); }
-  .langtog{ display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
+  .kick{ min-width:0; font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); }
+  .langtog{ flex:0 0 auto; display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
   .langtog button{ font-family:'Space Mono',monospace; font-weight:700; font-size:12px; border:none; background:none; padding:7px 12px; cursor:pointer; color:#8a929b; }
   .langtog button.on{ background:var(--blue); color:#fff; }
   h1{ font-family:'Poppins',sans-serif; font-weight:800; font-size:clamp(27px,7vw,40px); line-height:1.03; letter-spacing:-.02em; margin:.14em 0 .3em; }
@@ -67,6 +67,14 @@
   .win p{ font-size:15px; color:#41525e; margin:.3em 0 .9em; line-height:1.45; }
   .code{ display:inline-block; font-family:'Space Mono',monospace; font-weight:700; font-size:clamp(24px,7vw,34px); letter-spacing:.14em; color:#fff; background:var(--ok); padding:13px 24px; border-radius:12px; }
   .again{ margin-top:14px; font-family:'Inter'; font-size:13px; color:#6c7681; background:none; border:none; text-decoration:underline; cursor:pointer; }
+  @media (max-width:430px){
+    body{ padding:14px 10px 48px; }
+    .toprow{ align-items:flex-start; }
+    .kick{ font-size:10px; line-height:1.35; letter-spacing:.12em; padding-top:5px; }
+    .langtog button{ min-width:42px; padding:8px 10px; }
+    .board{ padding:10px; gap:8px; overflow-x:auto; }
+    .slot{ width:25px; min-width:25px; height:31px; font-size:15px; }
+  }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
 </style>
 </head>
@@ -174,10 +182,10 @@ const LOCKS = [
     hint:{en:"One option is the goal itself; one is just how it was presented.",es:"Una opción es el objetivo mismo; otra es solo cómo se presentó."} },
   { letter:"S", nm:{en:"Lock 10",es:"Candado 10"},
     std:{en:"The rule of the day.",es:"La regla del día."},
-    q:{en:"If a standard is content, the format is always a ______ you can open. One word.",es:"Si un estándar es de contenido, el formato siempre es un ______ que pueden abrir. Una palabra."},
-    a:["path","camino"],
-    fb:{en:"Path. If it's content, the format is just a path. Open more of them.",es:"Camino. Si es contenido, el formato es solo un camino. Abran más."},
-    hint:{en:"The goal doesn't move, but you can add more of these.",es:"El objetivo no se mueve, pero pueden agregar más de estos."} }
+    q:{en:"If a standard is content, the format is always a ______ you can open. One word.",es:"Si un estándar es de contenido, el formato siempre es una ______ que pueden abrir. Una palabra."},
+    a:["door","puerta"],
+    fb:{en:"Door. If it's content, the format is just a door. Open more of them.",es:"Puerta. Si es contenido, el formato es solo una puerta. Abran más."},
+    hint:{en:"The goal doesn't move, but you can open more of these.",es:"El objetivo no se mueve, pero pueden abrir más de estas."} }
 ];
 
 let solved=new Array(LOCKS.length).fill(false), uploaded=false, won=false;
@@ -231,8 +239,7 @@ function render(){
   }
 }
 function head(){
-  return '<a href="index.html" style="display:inline-block;font-weight:700;font-size:12px;letter-spacing:.05em;color:#1B5B94;text-decoration:none;margin-bottom:12px;">‹ '+(L=="es"?"Actividades":"Activities")+'</a>'+
-    '<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
+  return '<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
     '<div class="langtog"><button data-l="en" class="'+(L==="en"?"on":"")+'">EN</button><button data-l="es" class="'+(L==="es"?"on":"")+'">ES</button></div></div>'+
     '<h1>'+T(UI.title)+'</h1>';
 }

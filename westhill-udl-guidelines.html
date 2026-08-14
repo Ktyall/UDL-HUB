@@ -15,8 +15,8 @@
     padding:20px 16px 70px; display:flex; justify-content:center; }
   .wrap{ width:100%; max-width:600px; }
   .toprow{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  .kick{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--blue); }
-  .langtog{ display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
+  .kick{ min-width:0; font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--blue); }
+  .langtog{ flex:0 0 auto; display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
   .langtog button{ font-family:'Space Mono',monospace; font-weight:700; font-size:12px; border:none; background:none; padding:7px 12px; cursor:pointer; color:#8a929b; }
   .langtog button.on{ background:var(--blue); color:#fff; }
   h1{ font-family:'Poppins',sans-serif; font-weight:800; font-size:clamp(23px,6vw,32px); line-height:1.05; letter-spacing:-.02em; margin:.15em 0 .1em; }
@@ -81,10 +81,10 @@
 
   .nav{ margin-top:16px; display:flex; justify-content:space-between; gap:10px; align-items:center; }
   .btn{ font-family:'Poppins'; font-weight:700; font-size:15px; border:none; border-radius:12px; background:var(--blue); color:#fff; padding:12px 20px; cursor:pointer; }
-  .btn[disabled]{ opacity:.4; cursor:not-allowed; } .btn.ghost{ background:#eef1f4; color:var(--blue-d); }
+  .btn[disabled]{ opacity:.4; cursor:not-allowed; } .btn.ghost{ background:#fff; color:var(--blue-d); border:2px solid var(--blue); box-shadow:0 2px 6px rgba(18,63,104,.10); }
   .btn.acc{ background:var(--acc,var(--blue)); }
   .topnav{ display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; }
-  .navbtn{ font-family:'Poppins'; font-weight:700; font-size:14.5px; padding:12px 18px; border-radius:12px; background:#eef1f4; color:var(--blue-d); border:1.5px solid var(--line); cursor:pointer; display:inline-flex; align-items:center; gap:7px; }
+  .navbtn{ font-family:'Poppins'; font-weight:700; font-size:14.5px; padding:12px 18px; border-radius:12px; background:#fff; color:var(--blue-d); border:2px solid var(--blue); box-shadow:0 2px 6px rgba(18,63,104,.10); cursor:pointer; display:inline-flex; align-items:center; gap:7px; }
   .navbtn:hover{ background:#e2e8ee; }
   .navbtn.home{ background:var(--blue); color:#fff; border-color:var(--blue); }
   .navbtn.home:hover{ background:var(--blue-d); }
@@ -96,9 +96,10 @@
   .reflist .rli b{ font-family:'Poppins'; color:#141c24; }
   .summary{ margin-top:13px; font-size:14.5px; line-height:1.45; padding:12px 14px; border-radius:12px; background:#f2f5f8; border-left:4px solid var(--blue); }
   .summary b{ font-family:'Poppins'; }
-  .backline{ background:none; border:none; color:var(--blue); font-family:'Space Mono'; font-weight:700; font-size:12px; cursor:pointer; padding:6px 0; letter-spacing:.04em; }
+  .backline{ background:#fff; border:2px solid var(--blue); border-radius:10px; color:var(--blue-d); font-family:'Space Mono'; font-weight:700; font-size:12px; cursor:pointer; padding:9px 12px; letter-spacing:.04em; box-shadow:0 2px 6px rgba(18,63,104,.10); }
   .done-banner{ background:rgba(31,122,77,.10); border:1.5px solid var(--ok); border-radius:14px; padding:16px 18px; margin-bottom:14px; }
   .done-banner b{ font-family:'Poppins'; color:var(--ok); }
+  @media (max-width:430px){ body{ padding:14px 10px 50px; } .toprow{ align-items:flex-start; } .kick{ font-size:10px; line-height:1.35; letter-spacing:.12em; padding-top:5px; } .langtog button{ min-width:42px; padding:8px 10px; } .navbtn,.btn.ghost,.backline{ min-height:44px; } }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
 </style>
 </head>
@@ -370,8 +371,7 @@ const DATA=[
 let view={type:"home"}, explored=new Set(), gstep=0, sc=0, pick={};
 const ACC={ eng:{c:"#B67A1E",t:"#FBF3E4"}, rep:{c:"#1B5B94",t:"#E7EFF7"}, act:{c:"#1f7a4d",t:"#EAF3ED"} };
 const key=(pi,gi)=>pi+"-"+gi;
-function head(){ return '<a href="index.html" style="display:inline-block;font-weight:700;font-size:12px;letter-spacing:.05em;color:#1B5B94;text-decoration:none;margin-bottom:12px;">‹ '+(L=="es"?"Actividades":"Activities")+'</a>'+
-  '<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
+function head(){ return '<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
   '<div class="langtog"><button data-l="en" class="'+(L=="en"?"on":"")+'">EN</button><button data-l="es" class="'+(L=="es"?"on":"")+'">ES</button></div></div>'; }
 function bar(){ return '<div class="board"><div class="progress"><span style="width:'+(explored.size/3*100)+'%"></span></div><div class="count">'+explored.size+' / 3 '+T(UI.explored)+'</div></div>'; }
 function goTop(){ window.scrollTo({top:0,behavior:"smooth"}); }

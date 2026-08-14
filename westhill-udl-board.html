@@ -16,8 +16,8 @@
     padding:22px 16px 60px; display:flex; justify-content:center; }
   .wrap{ width:100%; max-width:620px; }
   .toprow{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
-  .kick{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); }
-  .langtog{ display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
+  .kick{ min-width:0; font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--blue); }
+  .langtog{ flex:0 0 auto; display:inline-flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff; }
   .langtog button{ font-family:'Space Mono',monospace; font-weight:700; font-size:12px; border:none; background:none; padding:7px 12px; cursor:pointer; color:#8a929b; }
   .langtog button.on{ background:var(--blue); color:#fff; }
   h1{ font-family:'Poppins',sans-serif; font-weight:800; font-size:clamp(27px,7vw,40px); line-height:1.03; letter-spacing:-.02em; margin:.14em 0 .3em; }
@@ -45,6 +45,7 @@
   .sent{ background:#fff; border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; margin:8px 0; font-size:16px; line-height:1.35; }
   .sent b{ font-family:'Playfair Display',serif; }
   .again{ margin-top:12px; font-family:'Inter'; font-size:13px; color:#6c7681; background:none; border:none; text-decoration:underline; cursor:pointer; }
+  @media (max-width:430px){ body{ padding:14px 10px 50px; } .toprow{ align-items:flex-start; } .kick{ font-size:10px; line-height:1.35; letter-spacing:.12em; padding-top:5px; } .langtog button{ min-width:42px; padding:8px 10px; } }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
 </style>
 </head>
@@ -86,8 +87,7 @@ const STUDENTS=[
 let vals=new Array(5).fill(""), done=false;
 function render(){
   const w=document.getElementById("wrap");
-  const head='<a href="index.html" style="display:inline-block;font-weight:700;font-size:12px;letter-spacing:.05em;color:#1B5B94;text-decoration:none;margin-bottom:12px;">‹ '+(L=="es"?"Actividades":"Activities")+'</a>'+
-    '<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
+  const head='<div class="toprow"><div class="kick">'+T(UI.kick)+'</div>'+
     '<div class="langtog"><button data-l="en" class="'+(L=="en"?"on":"")+'">EN</button><button data-l="es" class="'+(L=="es"?"on":"")+'">ES</button></div></div>'+
     '<h1>'+T(UI.title)+'</h1><p class="lede">'+T(UI.intro)+'</p>';
   if(done){

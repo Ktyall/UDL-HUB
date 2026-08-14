@@ -46,7 +46,8 @@
   .route.seen .done{ display:block; }
 
   #detail{ display:none; }
-  .back{ font-family:'Inter'; font-size:14px; color:var(--blue); background:none; border:none; cursor:pointer; padding:0; margin-bottom:12px; }
+  .back{ font-family:'Poppins'; font-weight:700; font-size:14px; color:var(--blue-d); background:#fff; border:2px solid var(--blue); border-radius:10px; cursor:pointer; padding:10px 13px; margin-bottom:12px; box-shadow:0 2px 6px rgba(18,63,104,.10); }
+  .back:hover{ background:#eaf3fa; }
   .panel{ background:#fff; border:1.5px solid var(--line); border-radius:16px; padding:20px 22px; }
   .panel .ptype{ font-family:'Space Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--blue); }
   .panel h2{ font-family:'Poppins'; font-weight:800; font-size:24px; margin:4px 0 12px; }
@@ -73,12 +74,12 @@
   .complete{ margin-top:16px; border:2px solid var(--ok); border-radius:16px; padding:18px; text-align:center; background:rgba(31,122,77,.06); display:none; }
   .complete.show{ display:block; }
   .complete h3{ font-family:'Poppins'; font-weight:800; color:var(--ok); margin:.2em 0; font-size:18px; }
+  @media (max-width:430px){ body{ padding:14px 10px 50px; } .back{ min-height:44px; width:100%; text-align:left; } }
   @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a href="index.html" style="display:inline-block;font-weight:700;font-size:12px;letter-spacing:.05em;color:#1B5B94;text-decoration:none;margin-bottom:12px;">‹ Activities</a>
   <div class="kick">UDL · Westhill · Explore</div>
   <h1>Skill or Content?</h1>
   <p class="lede">The question that decides every redesign: before you open doors, know what a task actually measures.</p>
